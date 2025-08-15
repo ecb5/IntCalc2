@@ -1,0 +1,3994 @@
+<?xml version='1.0' encoding='utf-8'?>
+<chapter xml:id="problems" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Bob<rsq/>s Homework Problems</title>
+  <section  xml:id="SECTIONProbs1">
+    <title>Homework #2</title>
+    <p>
+      Up to now, we have ignored any sort of air resistance.  We will
+      start to consider resistance (drag) in such problems.  It turns
+      out that modeling projectile motion with drag is a more
+      complicated matter.  In general, resistance in a medium is
+      modeled to be a function of velocity.  You<rsq/>ve probably
+      experienced this if you held your hand out a car window while it
+      was moving.  The faster the car went, the more force you felt on
+      your hand.  Likewise, the faster you moved your hand under
+      water, the more force you felt on it.  Many things affect the
+      drag (speed, viscosity of the medium, shape and size of the
+      object, turbulence).  To keep a model simple, for a medium with
+      a relatively high viscosity and a relatively small object we
+      will assume that the drag is proportional to the velocity of the
+      object.  An example of this is a grain of sand falling in water.
+      For a medium with a relatively low viscosity, such as air, and a
+      relatively large object, the drag is assumed to be proportional
+      to the square of the velocity.  This would be the model to use
+      for a baseball falling in the air.
+    </p>
+
+    <p>
+      To get a really accurate picture, one could use both a linear
+      term and a quadratic term in the drag, but we will keep it
+      simple at this point and keep these separate.  We will look at
+      the simpler model of linear drag and look at quadratic drag a
+      little later and re-examine a ball falling in air.
+    </p>
+
+    <example xml:id="EXAMPLE">
+      <p>
+        To look at linear drag, let<rsq/>s look at the case of a grain of sand of
+        mass <m>m</m> descending in water.  To model this, let <m>y(t)</m> be
+        distance the sand has fallen (so the positive <m>y</m> axis is
+        pointing downward), with <m>y\left(0\right)=0</m>representing the
+        surface of the water.  If we draw a diagram of the sand, there are
+        three forces we need to consider: the weight of the object, the
+        buoyancy of the object, and the drag.
+      </p>
+      <image source="IC/hw2-1.png" width="30%">
+        <shortdescription></shortdescription>
+      </image>
+      <p>
+        If we denote the acceleration due to gravity by <m>g</m>, then the
+        weight of the sand is <m>mg</m>.  The drag, which we assume is linear,
+        is proportional to the velocity, so we will denote this by <m>-Rv</m>,
+        where <m>R</m> is a constant and <m>v=\frac{dy}{dt}</m> is the
+        velocity.  Notice that this force is negative as it points up (the
+        negative direction).  The buoyancy is really just the upward force
+        that water would apply if the sand wasn<rsq/>t there.  That is, it is the
+        weight of the water that the grain of sand displaces.  This is just
+        <m>m_wg</m>, where <m>m_w</m> is the mass of the water displaced.
+      </p>
+    </example>
+
+
+    <exercise xml:id="EXERCISENewtonsSecondLaw">
+      
+      <p>
+        Use Newton<rsq/> Second Law: <me>force=mass\cdot acceleration</me>, to
+        show that the velocity of the grain of sand must satisfy the IVP
+        <md>
+          <mrow>m\dfdx{v}{t}\amp =(m-m_w)g-R </mrow>
+          <mrow> v(0)\amp  =v_0.</mrow>
+        </md>
+      </p>
+
+      <p>
+        Let <m>M=m-m_w</m> and note that <m>M>0</m> (why?). Show that
+        the above leads to the IVP
+        <md>
+          <mrow>\frac{\dx{v}}{Rv-Mg}\amp =-\frac{1}{m}\dx{t}</mrow>
+          <mrow> v\left(0\right)\amp =v_0.</mrow>
+        </md>
+      </p>
+    </exercise>
+
+    <exercise xml:id="EXERCISESubsRvmMg">
+      
+      <statement>
+        <p>
+          Use the substitution <m>z=Rv-Mg</m>, to rewrite the above equation as
+          <me>\frac{\frac{1}{R}\dx{z}}{z}=-\frac{1}{m}\dx{t}</me> and show that
+          <me>v=\frac{Mg}{R}+\left(v_0-\frac{Mg}{R}\right)e^{-\frac{R}{m}t}</me>
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise xml:id="EXERCISETerminalVelocity">
+      
+      <statement>
+        <p>
+          
+
+          Compute <m>\limit{t}{\infty}{v}.</m> This will be the
+          terminal velocity of the sand settling in the water.  Notice
+          that this should be independent of <m>v_0</m>.  How does
+          your answer for terminal velocity depend on <m>M=m-m_w</m>
+          and <m>R</m>?  Does this make sense physically?
+        </p>
+      </statement>
+    </exercise>
+
+
+    <p>
+      The above problem used the technique of substitution and is the
+      integration analog of the <term>Chain Rule</term>, which itself was
+      the technique of substitution applied to differentiation.  As with
+      differentiation, this did not actually compute the integral, but made
+      it simpler to apply formulas and techniques with which we are already
+      familiar.  This technique of substitution is very powerful and allows
+      us to integrate differentials which are not in our table.  We already
+      saw one example in our previous problem.  For another, consider that
+      in the table, we had <m>\int \sin(x)\dx{x}</m> and
+      <m>\int{\cos(x) }\dx{x}</m>, but we did not have
+      <m>\int{\tan(x) }\dx{x}</m>.  Now we have the tools to do this
+      one.  <me>\int\tan(x)\dx{x}=\int\frac{\sin(x)}{\cos(x)}\dx{x}</me>
+    </p>
+
+    <p>
+      If we make the substitution <m>z=\cos(x)</m>, then
+      <m>\dx{z}=-\sin(x)\dx{x}</m> and so
+      <m>\dx{x}=-\frac{\dx{z}}{\sin(x) }.</m>
+    </p>
+
+    <p>
+      Thus <me>\int{\tan(x) } \dx{x}=\int\frac{\sin(x)
+      }{\cos(x)}\dx{x}=\int\frac{\sin(x)}{z}\left(-\frac{dz}{\sin(x)}\right)=-\int{\frac{dz}{z}}=-\ln(z)+c=-\ln\left(\cos(x)
+      \right)+c=\ln\left(\frac{1}{\cos(x)} \right)+c=\ln\left(
+      \sec(x)\right)+c</me>
+    </p>
+
+    <p>
+      The beauty of a substitution is that there is no such thing as a wrong
+      substitution.  For example, in the above computation of
+      <m>\int\tan(x)\dx{x}</m>, we could have let <m>z=x</m>, so that
+      <m>\dx{z}=\dx{x}</m>, and we would have
+      <m>\int\tan(x)\dx{x}=\int\tan(z)\dx{z}</m>, which though correct,
+      would not have been very helpful.  Alternatively, we could have let
+      <m>u=\tan(x)</m> so that <m>\dx{u}=\sec^{2}(x)\dx{x}</m>, and so
+      <me>\int{\tan(x)\dx{x}}=\int{\frac{u du}{\sec^2}
+      (x)}=\int{\frac{u}{1+{\tan^{2}
+      (x)x}}\dx{u}}=\int{\frac{u}{1+u^2}\dx{u}}</me>
+    </p>
+
+    <p>
+      This is a doable integral, but this seems worse than the
+      original strategy.  Hey!  If we originally had the integral
+      <m>\int{\frac{u}{1+u^2}\dx{u}}</m>, we could utilize the same
+      substitution, to transform this into the integral
+      <m>\int{\tan(x) \dx{x}}</m>, which we now know how to do.  This
+      would be entirely correct, but alas, it is doing this integral
+      the hard way.  We could compute
+      <m>\int{\frac{u}{1+u^2}\dx{u}}</m>, more easily by letting
+      <m>y=1+u^2</m>, so that <m>dy=2u\dx{u}</m>, and so
+      <me>\int{\frac{u}{1+u^2}\dx{u}}=\int{\frac{u}{y}}\left(\frac{\dx{y}}{2u}\right)=\frac{1}{2}\int{\frac{\dx{y}}{y}}=\frac{1}{2}\ln(y)+c=\ln\left(\sqrt{1+u^2}\right)+c</me>
+    </p>
+
+    <exercise xml:id="EXERCISEInvTanReconcile">
+      
+      <statement>
+        <p>
+          It appears that we have two different answers for
+          <m>\int\tan(x) \dx{x}</m>.  Show that these are in fact the
+          same result.
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      The lesson in all of this is that the good news is that you can
+      do any substitution you wish and as long as it is performed
+      correctly, it is not wrong.  The bad news is that you can do any
+      substitution you wish, and as long as it is performed correctly,
+      it is not wrong, but it may not be useful.  Sometimes they can
+      not only lead to harder integrals, but ones where there is
+      nothing you can really do (at least readily).  For example,
+      consider <me>\int{x^2\sqrt{x^3+1}}\dx{x}</me>
+    </p>
+    <p>
+      We could let <m>u=x^2</m> so that <m>\dx{u}=2xdx</m>.  This would
+      lead to
+      <me>\int{x^2\sqrt{x^3+1}}\dx{x}=\int{u\sqrt{u^{\frac{3}{2}}+1}}\left(\frac{\dx{u}}{2x}\right)=\frac{1}{2}\int{\frac{u\sqrt{u^{\frac{3}{2}}+1}}{x}}\dx{u}</me>
+    </p>
+
+    <p>
+      Notice that we can bring the <m>1/2</m> outside the integral
+      because it is a constant, but we cannot do the same with
+      <m>\frac{1}{x}</m> because <m>\frac1x</m>
+      is not a constant.  We could set <m>x=\sqrt{u}</m>, so that
+      <md>
+        <mrow>\int{x^2\sqrt{x^3+1}}\dx{x}\amp{}=\frac{1}{2}\int{\frac{u\sqrt{u^{\frac{3}{2}}+1}}{\sqrt{u}}}\dx{u}</mrow>
+        <mrow>\amp{}=\frac{1}{2}\int{\sqrt{u}\sqrt{u^{\frac{3}{2}}+1}}\dx{u}</mrow>
+        <mrow>\amp{}=\frac{1}{2}\int{\sqrt{u^{\frac{5}{2}}+u}}\dx{u}</mrow>
+      </md>
+    </p>
+
+    <p>
+      This is all correct, but leads to an integral far worse than the
+      original, especially if you notice that <m>x^2</m> is <q>almost</q>
+      the derivative of <m>x^3+1</m>.  It is off by a factor of 3, but as
+      we<rsq/>ve seen, constants can be brought outside of the integral, so
+      this is not really a problem.  So let<rsq/>s make <m>y=x^3+1</m>, so that
+      <m>\dx{y}=3x^2\dx{x}</m>.  Thus
+      <md>
+        <mrow>\int{x^2\sqrt{x^3+1}}\dx{x}\amp{}=\int{x^2\sqrt{y}}\left(\frac{\dx{y}}{3x^2}\right)</mrow>
+        <mrow>\amp{}=\frac{1}{3}\int{y^{\frac{1}{2}}\dx{y}}</mrow>
+        <mrow>\amp{}=\frac{1}{3}\left(\frac{y^{\frac{3}{2}}}{\frac{3}{2}}\right)+c</mrow>
+        <mrow>\amp{}=\frac{2}{9}{\left(x^3+1\right)}^{\frac{3}{2}}+c</mrow>
+      </md>
+    </p>
+
+    <p>
+      So what<rsq/>s the definitive answer on a substitution?  Unfortunately,
+      there is none.  Basically, you can try anything.  If it works,
+      great!  If it doesn<rsq/>t, don<rsq/>t do something incorrectly to try and
+      force it.  Try something else.  Something you can look for is parts
+      of the integrand (the thing you are integrating) which are
+      differentials of other parts of the integrand.  But there are no
+      guarantees.  This is what makes integration harder than
+      differentiation, much as long division is harder than
+      multiplication.  But try something!  As you practice, you will gain
+      more experience, so make sure you start looking for things that you
+      have seen before.  And Practice, Practice, Practice!
+    </p>
+  </section>
+
+  <section  xml:id="SECTIONProbs3">
+    <title>Homework #3:The Opposite of the Product Rule <mdash/> Integration by Parts</title>
+
+    <p>
+      Substitution is a powerful tool, but it is not a <q>cure
+      all.</q> For example, consider <me>\int{x}{\cos(x)}\dx{x}</me>
+      You can try, but there is no substitution that will really get
+      you anywhere.  Unfortunately, <me>\int{x{\cos(x)}\dx{x}}\neq
+      \int{x\dx{x}}\int{{\cos(x)}\dx{x}}</me> so that is out of the
+      question.  (It doesn<rsq/>t work for differentiation, what would
+      make you think that the integral of a product would ever equal
+      the product of the integrals? Also, where do you see two
+      <m>\dx{x}</m><rsq/>s in the original?)
+    </p>
+
+    <p>
+      Since the product rule is what we use to differentiate a product, then
+      perhaps its analog would be of use here.  In general, we have the
+      product rule as <me>\dx{\left}(uv\right)=u\dx{v}+v\dx{u}</me>
+    </p>
+
+
+    <p>
+      Rearranging this, we have
+      <me>u\dx{v}=\dx{\left}(uv\right)-v\dx{u}</me>
+      <me>\int{u\dx{v}}=\int(\dx{(uv)}-v\dx{u})=\int{\dx{\left}(uv\right)}-\int{v\dx{u}}=uv-\int{v}\dx{u}</me>
+    </p>
+
+    <p>
+      This formula <m>\int{u\dx{v}}=uv-\int{v\dx{u}}</m>is called the
+      integration by parts formula and is the opposite of the product rule
+      and is just what we need for the previous integral.  Specifically, if
+      we let <m>u=x</m> and <m>\dx{v}=\cos(x)\dx{x}</m>, then
+      <m>\dx{u}=\dx{x}</m> and <m>v=\int\cos(x)\dx{x}=\sin(x)</m> (don<rsq/>t
+      worry about the arbitrary constant here for the moment).
+      Substituting these into our integration by parts formula, <m>\int{u\
+      \dx{v}}=uv-\int{v\dx{u}}</m>, we have <me>\int{x}{\cos(x)}\
+      \dx{x}=x\sin(x)-\int\sin(x)\dx{x}=x\sin(x)-\cos(x)+c=x\sin(x)+\cos(x)+c</me>
+    </p>
+
+    <p>
+      At this point, we should take note of a few things. First, notice
+      that this was not a substitution; we did not end up with an integral
+      with <m>u</m><rsq/>s or <m>v</m><rsq/>s in it.  These were introduced just to
+      keep track of the integration by parts formula.  Along that vein,
+      notice that we needed to use the entire integrand as opposed to a
+      substitution where we looked for parts of the integrand which were
+      differentials of other parts of the integrand.
+    </p>
+
+    <p>
+      Second, notice that like a substitution, the integration by parts
+      technique does not compute the integral.  Rather, it replaces that
+      integral with, hopefully, an easier integral.  This means that as long
+      as the integration by parts technique is applied correctly, it is not
+      wrong; it just might not be helpful.  For example, in
+      <me>\int{x\cos(x)\dx{x}}</me>
+    </p>
+
+    <p>
+      we could have let <m>u=\cos(x)</m> and <m>\dx{v}=x\dx{x}</m>.
+      This would give <m>\dx{u}=-\sin(x)\dx{x}</m> and <m>v=x^2/2</m>.
+      Substituting these into the integration by parts formula, we get
+      <me>\int{x}{\cos(x)}\
+      \dx{x}=\frac{x^2}{2}{\cos(x)}+\frac{1}{2}\int{x^2\sin(x)\dx{x}}</me>
+      Everything is correct, but we have an integral that is worse
+      than before.  So, you will need to develop some experience with
+      using this technique as well.
+    </p>
+
+    <p>
+      Lastly, notice that we suppressed the arbitrary constant in
+      <m>v</m>.  We will see that this does not alter the result.
+    </p>
+
+    <exercise xml:id="EXERCISEProdRule">
+      
+      <task>
+        <statement>
+          <p>
+            Show that if we let <m>\dx{v}=v+a</m> in the integration by parts
+            formula, where <m>a</m> is any constant, then we will obtain the same
+            result as before, namely <m>\int{u\dx{v}}=uv-\int{v\dx{u}}</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Use integration by parts with <m>u=x^2</m> and
+            <m>\dx{v}=e^x\dx{x}</m> to obtain
+            <me>\int{x^2e^x}\dx{x}=x^2e^x-\int{2xe^x \dx{x}}</me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Use integration by parts on <m>\int{2xe^x\dx{x}}</m>
+            with <m>u=e^x</m> and <m>\dx{v}=2x\dx{x}</m> and
+            substitute this into the result in part (a).  What
+            happened?  This is not a fluke!  It will happen every time
+            if you switch the roles of <m>u</m> and <m>v</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Perform integration by parts again on the result in part a
+            to obtain a final answer for <m>\int{x^2e^x}\dx{x}</m>.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <exercise xml:id="EXERCISEInvSinInvTan">
+      
+      <statement>
+        <p>
+          Perform integration by parts and then substitution to
+          compute <me>\int{\inverse\sin(x)}\dx{x}</me> and <me>
+          \int{\inverse\tan(x)}\dx{x}</me>
+        </p>
+      </statement>
+    </exercise>
+  </section>
+
+  <section  xml:id="SECTIONProbs6">
+    <title>Homework #6: Back to Logistic Growth: Partial Fractions </title>
+    <p>
+      Recall that in differential calculus we had an example for
+      logistic growth
+      <md>
+        <mrow>\dfdx{y}{dt}\amp{}=.01y\left(1-\frac{y}{100}\right)=.0001y\left(100-y\right)\amp{} y\left(0\right),\amp{}=y_0</mrow>
+      </md>
+      We analyzed this growth rate to draw a qualitative graph of
+      <m>y=y(t)</m>, but we really could not produce specific values of
+      <m>t</m> for where things happened, because we didn<rsq/>t have a formula
+      for <m>y(t)</m>.  For reasons that will become clearer later, let<rsq/>s
+      suppose that <m>0\lt{}y\lt{}100</m>.  Separating the variables is no
+      problem
+      <me>\frac{\dx{y}}{y\left(100-y\right)}=.0001\dx{t}</me>
+    </p>
+    <p>
+      To integrate the left-hand side, we could expand the denominator to
+      complete the square and apply the appropriate trigonometric
+      substitution. Specifically, we can manipulate this integral as
+      follows
+
+      <md>
+        <mrow>\int{\frac{\dx{y}}{y\left(100-y\right)}}=\int{\frac{\dx{y}}{100y-y^2}}\amp{}=\int{\frac{\dx{y}}{-\left(y^2-100y\right)}}</mrow>
+        <mrow>\amp{}=\int{\frac{\dx{y}}{{50}^2-\left(y^2-100y+{50}^2\right)}}</mrow>
+        <mrow>\amp{}=\int{\frac{\dx{y}}{{50}^2-{\left(y-50\right)}^2}}</mrow>
+        <mrow>\amp{}=\frac{1}{{50}^2}\int{\frac{\dx{y}}{1-{\left(\frac{y-50}{50}\right)}^2}}</mrow>
+      </md>
+    </p>
+
+    <p>
+      Applying the trigonometric substitution
+      <m>\frac{y-50}{50}=\sin(\theta),</m>we have
+      <m>\dx{y}=50\cos(\theta) </m>, so we get
+      <md>
+        <mrow>
+          \frac{1}{50}\int\frac{\cos(\theta)}{1-{\sin^2(\theta)}}\dx{\theta}=\frac{1}{50}\int\frac{1}{\cos(\theta)}\dx{\theta}\amp{}=\frac{1}{50}\int\sec(\theta)\dx{\theta}
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{50}\ln\left(\sec (\theta)+\tan(\theta)\right)+C
+        </mrow>
+      </md>
+    </p>
+    <p>
+      Utilizing the triangle
+    </p>
+    <image source="IC/RightTriPFD1.png" width="70%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+
+      We get
+      <md>
+        <mrow>
+          \int{\frac{\dx{y}}{y\left(100-y\right)}}\amp{}=\frac{1}{50}\ln\left(\sec( \theta)+\tan(\theta)\right)
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{50}{\ln \left(\frac{50}{\sqrt{y\left(100-y\right)}}+\frac{y-50}{\sqrt{y\left(100-y\right)}}\right)}+C
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{50}{\ln \left(\frac{y}{\sqrt{y\left(100-y\right)}}\right)}+C
+        </mrow>
+        <mrow>\amp{}=\frac{1}{50}{\ln \left(\sqrt{\frac{y}{100-y}}\right)}+C
+        </mrow>
+      </md>
+    </p>
+
+    
+    <exercise xml:id="EXERCISEPFD1">
+      
+      <statement>
+        <p>
+          Solve the original initial value problem
+          <md>
+            <mrow>\frac{\dx{y}}{y\left(100-y\right)}=.0001\dx{t},\amp{}\amp{} y(0)=y_0</mrow>
+          </md>
+          for the case <m>0\lt{}y\lt{}100</m>.
+        </p>
+      </statement>
+
+      <answer>
+        <p>
+          <me>y=\frac{100y_0}{y_0+\left(100-y_0\right)e^{-0.01t}}</me>
+        </p>
+      </answer>
+
+    </exercise>
+
+    <p>
+      As we<rsq/>ve mentioned before, all mathematical models are
+      simplifications of reality, and typically are modified to take
+      into account more complexities.  For example, consider a
+      modification of the logistic model above
+
+      
+      <me>\frac{\dx{y}}{\dx{t}}=.01y\left(1-\frac{y}{100}\right)\left(\frac{y}{10}-1\right)=.00001y\left(100-y\right)(y-10)</me>
+    </p>
+    <p>
+      In this case, 10 is called the <term>minimum viability level of the
+      population.</term> (Why?)  Solving this would require solving
+      <me>\int{\frac{\dx{y}}{y\left(100-y\right)(y-10)}}</me>
+      which is not really conducive to a trigonometric substitution.
+    </p>
+    
+
+    
+    <exercise xml:id="EXERCISEPFD2">
+      
+      <statement>
+        <p>
+          Apply the same calculations we did before and the substitution <m>\frac{y-50}{50}=\sin( \theta)</m> to obtain
+          <me>\int\frac{\dx{y}}{y\left(100-y\right)(y-10)}=
+          \frac{1}{50}\int\frac{1 }{\cos( \theta)}\left(50\sin( \theta)+40\right)\dx{\theta}</me>
+
+        </p>
+      </statement>
+    </exercise>
+    
+    <p>
+      Here, we will examine a technique which does not involve
+      trigonometry and is really algebraic in nature.  It will also be
+      useful for examining integrals such as the two above.  The trick
+      is to try and separate the fraction into <q>partial
+      fractions</q> which will be easier to integrate.  For example,
+      consider <m>\frac{1}{y\left(100-y\right)}</m>.  Unfortunately,
+      we cannot just expand the denominator and divide this into two
+      fractions as we could if it was the numerator.  This is due to
+      the fact that fractions are added by finding a common
+      denominator, not just adding denominators.  However, it is
+      reasonable to make an educated guess that such a fraction can be
+      written as
+      <me>\frac{1}{y\left(100-y\right)}=\frac{A}{y}+\frac{B}{100-y}</me>
+
+      for some as yet to be determined <m>A</m> and <m>B</m>.  We can
+      see if this guess pans out by combining the partial fractions to
+      obtain the original.
+
+      
+      <me>\frac{1}{y\left(100-y\right)}=\frac{A}{y}+\frac{B}{100-y}=\frac{A\left(100-y\right)+By}{y\left(100-y\right)}=\frac{100A+\left(B-A\right)y}{y}</me>
+    </p>
+
+    <p>
+      This says that
+      <m>B-A=0</m>, and <m>100A=1.</m>
+
+      so that <m>A=\frac{1}{100}</m> and <m>B=A=\frac{1}{100}</m>.  Hence
+
+      <me>\frac{1}{y\left(100-y\right)}=\frac{1/100}{y}+\frac{1/100}{100-y}</me>
+    </p>
+
+    <p>
+      Back to our integration problem, we would obtain
+      <md>
+        <mrow>\int{\frac{\dx{y}}{y\left(100-y\right)}}\amp{}=\int{\left(\frac{\frac{1}{100}}{y}+\frac{\frac{1}{100}}{100-y}\right)}\dx{y}
+        =\frac{1}{100}\left[\int{\frac{\dx{y}}{y}+}\int{\frac{\dx{y}}{100-y}}\right]
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{100}\left[{\mathrm{ln} y}-{\mathrm{ln} \left(100-y\right)}\right]+C=\frac{1}{100}{\mathrm{ln} \left(\frac{y}{100-y}\right)}+C
+        </mrow>
+      </md>
+      which is the same integral we obtained before.
+    </p>
+    
+    <exercise xml:id="EXERCISEPFD3">
+      
+      <task>
+        <statement>
+          <p>
+            Explain why we had to restrict ourselves to
+            <m>0\lt{}y\lt{}100</m> in what we did above.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Use the integral provided above to obtain an equation for
+            <m>y</m> in the logistic growth model
+            <md>
+              <mrow>\dfdx{y}{t}\amp{}=.01y\left(1-\frac{y}{100}\right),\amp{} y\left(0\right)=y_0</mrow>
+            </md>
+            for the case where <m>y\gt{}100</m>.  Show that (surprisingly?) this
+            yields the same equation as in <xref ref="EXERCISEPFD1"></xref>.
+            [This is a spot where you need to look at the absolute value in the
+            logarithm.  We told you it comes up occasionally.]
+
+          </p>
+        </statement>
+      </task>
+
+    </exercise>
+
+
+    <p>
+      Now that we<rsq/>ve shown you an example where decomposing a
+      fraction of polynomials (called a rational function) into a sum
+      of partial fractions is practical, let<rsq/>s look into a
+      systematic way of doing this algebraically.  All of this hinges
+      on the following theoretical fact about polynomials.
+    </p>
+    
+    <p>
+      Suppose we have two polynomials <m>p(x)</m> and <m>q(x)</m>
+      which have no common factors (other than constants, which are
+      considered trivial.  For example,
+      <m>p\left(x\right)=2\left(\frac{p\left(x\right)}{2}\right),\
+      q\left(x\right)=2\left(\frac{q\left(x\right)}{2}\right)</m>,
+      which would make 2 a trivial common factor of <m>p(x)</m> and
+      <m>q(x)</m>.)  Then there are polynomials <m>r(x)</m> and
+      <m>s(x)</m> such that
+
+      
+      <me>r\left(x\right)\cdot p\left(x\right)+s\left(x\right)\cdot q\left(x\right)=1</me>
+    </p>
+    <p>
+      In other words, there is some (linear) combination of <m>p</m>
+      and <m>q</m> which produces 1.  For example, notice that
+
+      <me>\left(x+a\right)-\left(x+b\right)=a-b</me>
+
+      so if <m>a\neq b</m>, then
+
+      <me>\frac{1}{a-b}\left(x+a\right)+\frac{-1}{a-b}\left(x+b\right)=1</me>
+    </p>
+
+    <p>
+      We determined this combination in a somewhat ad-hoc way, but
+      there is a systematic way to do this involving no more than long
+      division of polynomials.  We won<rsq/>t delve into this, but
+      will adopt a more (educated) guess and check method.  Notice
+      that in the above example
+
+      <md>
+        <mrow>
+          \frac{1}{\left(x+a\right)\left(x+b\right)}\amp{}=\frac{\frac{1}{a-b}\left(x+a\right)+\frac{-1}{a-b}\left(x+b\right)}{(x+a)(x+b)}
+        </mrow>
+        <mrow>
+          \amp{}=\frac{\frac{1}{a-b}}{x+b}+\frac{\frac{-1}{a-b}}{x+a}
+        </mrow>
+        <mrow>\amp{}=\frac{\frac{-1}{a-b}}{x+a}+\frac{\frac{1}{a-b}}{x+b}
+        </mrow>
+      </md>
+    </p>
+
+    <p>
+      In general, if we have
+      <me>r\left(x\right)\cdot p\left(x\right)+s\left(x\right)\cdot q\left(x\right)=1</me>
+      then
+
+      <me>\frac{1}{p\left(x\right)\cdot q(x)}=\frac{r\left(x\right)\cdot p\left(x\right)+s\left(x\right)\cdot q\left(x\right)}{p\left(x\right)\cdot q\left(x\right)}=\frac{s\left(x\right)}{p\left(x\right)}+\frac{r\left(x\right)}{q\left(x\right)}</me>
+
+      Notice that if <m>t(x)</m> is any polynomial, then
+
+      <me>\frac{t(x)}{p\left(x\right)\cdot q(x)}=\frac{t\left(x\right)\cdot s\left(x\right)}{p\left(x\right)}+\frac{t\left(x\right)\cdot r\left(x\right)}{q\left(x\right)}=\frac{A\left(x\right)}{p\left(x\right)}+\frac{B\left(x\right)}{q\left(x\right)}</me>
+
+      where <m>A\left(x\right)=t\left(x\right)\cdot s(x)</m> and
+      <m>B\left(x\right)=t\left(x\right)\cdot r(x)</m> are two
+      polynomials.
+    </p>
+
+    <p>
+      To summarize all of this, we have, in theory, that if
+      <m>p(x)</m> and <m>q(x)</m> are two polynomials with no
+      non-trivial common factors, then for any polynomial <m>t(x)</m>,
+      there are polynomials <m>A(x)</m> and <m>B(x)</m> such that
+      <me>\frac{t(x)}{p\left(x\right)\cdot
+      q(x)}=\frac{A\left(x\right)}{p\left(x\right)}+\frac{B\left(x\right)}{q\left(x\right)}</me>
+
+      To extend this idea further, if <m>p\left(x\right),\
+      q\left(x\right),r(x)</m> have no nontrivial common factors,
+      then there are polynomials <m>A\left(x\right),\
+      B\left(x\right),C(x)</m> with
+
+      <me>\frac{t(x)}{p\left(x\right)\cdot q\left(x\right)\cdot r(x)}=\frac{A\left(x\right)}{p\left(x\right)}+\frac{B\left(x\right)}{q\left(x\right)}+\frac{C\left(x\right)}{r\left(x\right)}</me>
+
+      and this can be extended to any number of factors in the
+      denominator.  Again, this can be proven theoretically, and this
+      partial fraction decomposition can be obtained systematically,
+      but we will adopt a guess and check method to find <m>A,B,\
+      C</m>.  To make our guess a little more educated, the following
+      fact can be employed.  You can make peace with this in your own
+      closet.
+    </p>
+    
+    <p>
+      If the degree of <m>t(x)</m> is less than the degree of <m>p(x)\cdot q(x)\cdot r(x)</m>, then <m>A,B,C</m> can be chosen with
+
+      <md>
+        <mrow>\deg( A)\amp{} \lt{}\deg( p),\amp{}\deg( B)\amp{}\lt{}\deg( q),\amp{}\deg( C)\amp{}\lt{}\deg( r).</mrow>
+      </md>
+    </p>
+
+    <example>
+      <p>
+        Recall we had
+        <me>\int{\frac{\dx{y}}{y\left(100-y\right)(y-10)}}</me> To compute
+        this, we will find the partial fractions decomposition of
+        <m>\frac{1}{y\left(100-y\right)\left(y-10\right)}</m>.  We make
+        the educated guess
+        <me>\frac{1}{y\left(100-y\right)\left(y-10\right)}=\frac{A}{y}+\frac{B}{100-y}+\frac{C}{y-10}</me>
+        and determine what <m>A,B,C</m> are.  This can be done in a number
+        of ways, but the most direct (and labor intensive) way to do this
+        is to combine the terms in the right-hand side and compare
+        coefficients.
+        <me>
+          \frac{1}{y\left(100-y\right)\left(y-10\right)}=\frac{A\left(100-y\right)\left(y-10\right)+By\left(y-10\right)+Cy\left(100-y\right)}{y\left(100-y\right)\left(y-10\right)}
+        </me>
+        <me>
+          =\frac{A\left(-y^2+110y-100\right)+B\left(y^2-10y\right)+C\left(100y-y^2\right)}{y\left(100-y\right)\left(y-10\right)}
+        </me>
+        <me>
+          =\frac{\left(-A+B-C\right)y^2+\left(110A-10B+100C\right)y+\left(-1000A\right)}{y\left(100-y\right)\left(y-10\right)}
+        </me>
+      </p>
+
+      <p>
+        Since the fractions must be equal and the denominators are the
+        same, then we can set the numerators equal.
+        <me>
+          1=0y^2+0y+1=\left(-A+B-C\right)y^2+\left(110A-10B+100C\right)y+\left(-1000A\right)
+        </me>
+        <me>-A+B-C=0,110A-10B+100C=0,-1000A=1</me>
+
+        Solve this any way you wish, but you should get
+        <me>A=-\frac{1}{1000},B=\frac{1}{9000},C=\frac{1}{900}</me>
+
+
+        Thus
+        <me>\frac{1}{y\left(100-y\right)\left(y-10\right)}=\frac{-1/1000}{y}+\frac{1/9000}{100-y}+\frac{1/900}{y-10}</me>
+        so
+        <me>\int{\frac{\dx{y}}{y\left(100-y\right)\left(y-10\right)}}=-\frac{1}{1000}\int{\frac{\dx{y}}{y}}+\frac{1}{9000}\int{\frac{\dx{y}}{100-y}}+\frac{1}{900}\int{\frac{\dx{y}}{y-10}}</me>
+
+        <me>=-\frac{1}{1000}{\ln y}-\frac{1}{9000}{\mathrm{ln} \left(100-y\right)}+\frac{1}{900}{\mathrm{ln} \left(y-10\right)}+C</me>
+      </p>
+    </example>
+
+    <p>
+      In the above example, it said to find <m>A,B,C</m>any way
+      you can.  We illustrated the brute force method of expanding
+      <m>A\left(100-y\right)\left(y-10\right)+By\left(y-10\right)+Cy\left(100-y\right)</m>
+      and setting this equal to <m>1=0y^2+0y+1</m>.  This led us to
+      our three equations in the three unknowns <m>A,B,C</m>.  While
+      solving this may be routine, it is tedious.  There are a number
+      of shortcuts to this process, and we will illustrate one here.
+      Remember that the brute force will always work and does not
+      require one to be clever, but it can be tedious.  For a less
+      tedious method, remember that we want to find <m>A,B,C</m> so
+      that
+      <me>A\left(100-y\right)\left(y-10\right)+By\left(y-10\right)+Cy\left(100-y\right)=1</me>
+      for all values of <m>y</m>.  What if we judiciously choose
+      various values of <m>y</m>.  For example, if we let <m>y=0</m>,
+      we get <me>A\left(100-0\right)\left(0-10\right)+B\cdot 0+C\cdot
+      0=1</me> <me>-1000A=1</me> <me>A=-\frac{1}{1000}</me> Similarly,
+      if we let <m>y=100</m>, we get <me>A\cdot
+      0+B\left(100\right)\left(90\right)+C\cdot 0=1</me>
+      <me>B=\frac{1}{9000}</me> Finally, we let <m>y=10</m> and get
+      <me>A\cdot 0+B\cdot 0+C\left(10\right)\left(90\right)=1</me>
+      <me>C=\frac{1}{900}</me> Again, you can let <m>y</m> equal
+      anything you wish to find what the unknowns are.  Or you can
+      always resort to the brute force method of expanding and
+      equating coefficients.  Whatever gets the job done.
+    </p>
+  </section>
+
+  <section  xml:id="SECTIONProbs9">
+    <title>Homework #9: Applications of Definite Integrals</title>
+
+    <p>
+      Previously, we put indefinite integrals to work by modeling phenomena
+      with differential equations and antidifferentiating to solve these.
+      We will now put definite integrals to work, but in a slightly
+      different manner.  Here we will use a differential to measure some
+      quantity on an infinitely small scale where a simple formula applies.
+      We will <q>integrate</q> all of these quantities to give us a total
+      measurement as an integral.  Once we have this, then we can calculate
+      this definite integral by antidifferentiation and applying the
+      Fundamental Theorem of Calculus.  Sounds easy, huh!  As they say, the
+      devil is in the details, but if you follow this basic format and draw
+      and label pictures, you will be surprised by the things you can
+      accomplish.  We<rsq/>ll start with the basic problem of computing an area.
+      This is basic enough that there is a tendency to skip all of the steps
+      in setting up the integral, BUT DON<rsq/>T!  Getting into a good work habit
+      when things are relatively straightforward will help when more
+      complicated applications arise, such as computing a volume, or a
+      center of mass, or a moment of inertia, or the kinetic energy of a
+      spinning object.  If these applications sound daunting at this point,
+      don<rsq/>t worry.  We will see that the same sort of <q>divide and
+      conquer</q> strategy applies to a wonderful array of situations.  All
+      that changes is what we want to measure.  This is where the strategy
+      of setting up things on an infinitely small scale (utilizing pictures)
+      and <q>integrating</q> these together will become invaluable.
+    </p>
+
+    <paragraphs>
+      <title>DIGRESSION: Areas</title>
+      <p>
+        The simple formula for the area of a rectangle (length times
+        width) provides the basis for determining the area of a more
+        general shape.  You will probably notice that we had been
+        using this area model in looking at definite integrals already
+        so this should not be too big a jump.  However, do not take a
+        short cut and utilize our general strategy.  That is divide
+        the region into infinitely thin rectangles where our simple
+        length times width formula applies, and then <q>integrate</q>
+        them into the area of the entire region.  Let<rsq/>s
+        demonstrate this with the following example.
+      </p>
+
+      <example>
+        <p>
+          Find the area of the following region bounded by the curves
+          <m>y=x^2</m> and <m>y=2x</m>.  A graph of this region is
+          below.
+        </p>
+        <image source="IC/image21.png" width="40%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=1.65in, height=3.18in, trim=3.99in 1.31in 3.94in 0.73in]{image21} -->
+
+        <p>
+          Utilizing our strategy, we will draw a single generic
+          rectangle of width <m>\dx{x}</m> whose endpoints lie on the
+          bounding curves.  We will label the endpoints of this
+          infinitely thin rectangle on the diagram and draw this
+          rectangle on the side with its length and width labeled.
+          You will see that this will make the computation of areas
+          easier (which is the point). \textbf{ We insist that you
+          follow this routine on every application, no matter how easy
+          it may seem.}  This will serve you well as the applications
+          get more complicated.
+        </p>
+        <image source="IC/image22.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=1.65in, height=3.18in, trim=3.99in 1.31in 3.94in 0.73in]{image22} -->
+        <p>
+          <me>\text{Area of rectangle}=\left(y_2-y_1\right)\dx{x}</me>
+          <me>\text{Total area}=\int^2_{x=0}{\left(y_2-y_1\right)\dx{x}}</me>
+          This is the set up.  Notice that by labeling properly, we could read
+          the area of the rectangle right off the picture.  This was the point
+          <mdash/>  to divide the problem into easily computable parts.  The integral
+          just added them together.  To compute this integral, we need to put
+          everything in terms of one variable.  This can done by noticing that
+          <m>y_2=2x</m> and <m>y_1=x^2</m>.  Thus, we have
+          <me>\text{Total area}=\int^2_{x=0}{\left(y_2-y_1\right)\dx{x}}=\int^2_{x=0}{\left(2x-x^2\right)\dx{x}}={\left.\left(\int{\left(2x-x^2\right)\dx{x}}\right)\right|}^2_{x=0}</me>
+          <me>={\left.\left(x^2-\frac{x^3}{3}\right)\right|}^2_{x=0}=\left(2^2-\frac{2^3}{3}\right)-\left(0^2-\frac{0^3}{3}\right)=\frac{4}{3}</me>
+          Of course, there is nothing special about getting everything in terms
+          of <m>x</m>.  We could divide the region into horizontal rectangles and put
+          everything in terms of <m>y</m>.  We should obtain the same area.  Notice
+          that in the previous set up out two points had the same <m>x</m>
+          coordinate.  In this one, they will have the same <m>y</m> coordinate.
+
+        </p>
+        <image source="IC/image23.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \noindent <m>{}{}<me>{}{}</me>{}<me>{}</me>{}<me>{}</m>\includegraphics*[width=1.65in, height=3.18in, trim=3.99in 1.31in 3.94in 0.73in]{image23} -->
+        <p>
+          <me>\text{Area of rectangle}=\left(x_2-x_1\right)\dx{y}</me>
+          <me>\text{Total area}=\int^4_{y=0}{\left(x_2-x_1\right)\dx{y}}</me>
+          Utilizing the fact that <m>{(x}_2,y)</m> lies on the curve <m>y=x^2</m>and that <m>(x_1,y)</m> lies on the curve <m>y=2x</m>, we get
+
+          <md>
+            <mrow>\text{Total area}=\int^4_{y=0}{\left(x_2-x_1\right)\dx{y}}\amp{}=\int^4_{y=0}{\left(y^{\frac{1}{2}}-\frac{y}{2}\right)\dx{y}}</mrow>
+            <mrow>\amp{}={\left.\left(\int{y^{\frac{1}{2}}-\frac{y}{2}\dx{y}}\right)\right|}^2_{y=0}</mrow>
+            <mrow>\amp{}={\left.\left(\frac{2y^{\frac{3}{2}}}{3}-\frac{y^2}{4}\right)\right|}^4_{y=0}</mrow>
+            <mrow>\amp{}=\left(\frac{2{\left(4\right)}^{\frac{3}{2}}}{3}-\frac{4^2}{4}\right)-\left(0-0\right)</mrow>
+            <mrow>\amp{}=\frac{16}{3}-4=\frac{4}{3}</mrow>
+          </md>
+          
+          which is the same answer as before.  You can choose
+          whichever way you want; it depends on whether you ultimately
+          want things in terms of <m>x</m> or in terms of <m>y</m>.
+          In this example, one was not much harder than the other.
+          Sometimes the difference in difficulty will help you make
+          the decision.  In the next example, we will set up the
+          problem in both ways and then determine which will be the
+          easiest route to follow.  After you have developed some
+          experience, you will often be able to determine this before
+          actually writing anything down.
+        </p>
+      </example>
+
+      <example>
+
+        <p>
+          Compute the area of the following region bounded by <m>y=0,\
+          y=x+2,</m> and<m>y=\sqrt{4-x}</m>.  If we want everything
+          in terms of <m>x</m> then we need to draw a generic vertical
+          rectangle of width <m>\dx{x}</m>, which we<rsq/>ve included
+          in the diagram along with all of the appropriate labeling.
+        </p>
+        <image source="IC/image24.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=4.93in, height=2.20in, trim=0.37in 0.17in 0.00in 0.29in]{image24} -->
+        <p>
+          <me>\text{Area of rectangle}=\left(y_2-y_1\right)\dx{x}</me>
+          <me>\text{Total area}=\int^4_{x=-2}{\left(y_2-y_1\right)\dx{x}}</me>
+        </p>
+
+        <p>
+          Everything is just as before.  The real challenge comes from
+          trying to put everything in terms of <m>x</m>.  <m>y_1=0</m>
+          on the entire interval, but the formula for <m>y_2</m>
+          changes.  Remember that the rectangle is a generic rectangle
+          and represents only one of the infinitely many rectangles
+          that are being integrated on the interval from <m>x=-2</m>
+          and <m>x=4</m>.  On <m>\left[-2,0\right],y_2=x+2</m>,
+          while on <m>\left[0,4\right],y_2=\sqrt{4-x}</m>.
+        </p>
+
+        <p>
+          We actually know a way to handle this, utilizing our
+          properties of definite integrals.  Specifically, we can do
+          the following <me>\text{Total
+          area}=\int^4_{x=-2}{\left(y_2-y_1\right)\
+          \dx{x}}=\int^0_{x=-2}{\left(y_2-y_1\right)\
+          \dx{x}}+\int^4_{x=0}{\left(y_2-y_1\right)\dx{x}}</me>
+          <me>=\int^0_{x=-2}{\left(x+2-0\right)\
+          \dx{x}}+\int^4_{x=0}{\left(\sqrt{4-x}-0\right)\dx{x}}</me>
+          Each integral can be handled separately, and the total area
+          is the sum of those two values.  This is a perfectly
+          acceptable way to do the problem, and each integral is not
+          too bad to do.  But how about if we try a horizontal
+          rectangle and putting everything in terms of <m>y</m>?
+        </p>
+
+
+
+        <image source="IC/image25.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=4.93in, height=2.20in, trim=0.37in 0.17in 0.00in 0.29in]{image25} -->
+        <p>
+          <me>\text{Area of rectangle}=\left(x_2-x_1\right)\dx{y}</me>
+          <me>\text{Total area}=\int^2_{y=0}{\left(x_2-x_1\right)\dx{y}}=\int^2_{y=0}{\left(\left(4-y^2\right)-(y-2)\right)\dx{y}}</me>
+        </p>
+      </example>
+
+      <problem  xml:id="PROBLEMA">
+        <idx><h>Drills</h></idx>
+        <p>
+          Problem A: Compute the three integrals in the previous
+          example and verify that you get the same total area done
+          either way.
+        </p>
+      </problem>
+
+      <p>
+        In the previous example, we had an alternative to dividing the
+        interval into subintervals, but this is not always the case.
+      </p>
+
+      <example>
+
+        <p>
+          Compute the following area bounded by the curves <m>x=0,\
+          y={\sin x},y={\mathrm{cos} x},x=5\pi /4</m>.
+        </p>
+
+        <image source="IC/image26.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=5.76in, height=3.05in, trim=0.51in 0.00in 0.25in 0.24in]{image26} -->
+
+        <p>
+          You should be able to see that drawing a horizontal
+          rectangle and getting things in terms of <m>y</m> is going
+          to be a mess.  So, let<rsq/>s put in a vertical rectangle
+          and see what happens.  Remember that we are only drawing a
+          single generic rectangle, but it could be positioned
+          anywhere on the interval <m>\left[0,5\pi /4\right]</m>.
+        </p>
+
+        <image source="IC/image27.png" width="80%">
+          <shortdescription></shortdescription>
+        </image>
+        <!-- \includegraphics*[width=4.68in, height=2.56in, trim=0.41in 0.00in 0.20in 0.20in]{image27} -->
+
+        <p>
+          <me>\text{Area of rectangle}=\left(y_2-y_1\right)\dx{x}</me>
+          <me>\text{Total area}=\int^{5\pi /4}_{x=0}{\left(y_2-y_1\right)\dx{x}}=\int^{\pi /4}_{x=0}{\left(y_2-y_1\right)\dx{x}}+\int^{5\pi /4}_{x=\pi /4}{\left(y_2-y_1\right)\dx{x}}</me>
+        </p>
+      </example>
+
+      <problem  xml:id="PROBLEMB">
+        <idx><h>Drills</h></idx>
+        <p>
+          Finish the previous example to compute the area.
+        </p>
+      </problem>
+      <p>
+        A cycloid is a curve traced out by a point <m>P</m> on a circle as the circle rolls along a straight line without slipping.
+      </p>
+      <image source="IC/image28.png" width="80%">
+        <shortdescription></shortdescription>
+      </image>
+      <!-- \noindent \includegraphics*[width=5.00in, height=2.01in, trim=2.25in 1.33in 0.35in 1.05in]{image28} -->
+
+      <p>
+        This curve has fascinated mathematicians for a long time.  In class,
+        we showed that the coordinates of the point <m>P</m> are given by
+
+        <md>
+          <mrow>x=a\left(\theta -\sin(\theta) \right)\amp{}\amp{}
+          y=a\left(1-\cos(\theta)\right)</mrow>
+        </md>
+
+        Galileo actually gave the curve its name in 1599 (though he
+        was not the first to study it) and attempted to compute the
+        area under one arch.  He couldn<rsq/>t accomplish this
+        mathematically, but by weighing pieces of metal, one in the
+        shape of a cycloid and one in the shape of its generating
+        circle, Galileo surmised that the area of the cycloid was
+        approximately three times that of the circle.  In 1634, Gilles
+        Personne de Roberval showed that the area under one arch of
+        the cycloid is exactly three times that of its generating
+        circle.  This predated the invention of calculus, but he
+        utilized infinitely thin rectangles very much like we have
+        been doing.
+      </p>
+
+      <problem  xml:id="PROBLEMD">
+        <idx><h>Drills</h></idx>
+        <statement>
+          <p>
+            Show that the area under one arch of the above cycloid is <m>3\pi a^2</m>, so it is, in fact, three times the area of the generating circle.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            You can set up the area with vertical rectangles just as
+            before, only now get <m>y</m> and <m>\dx{x}</m>in terms
+            of <m>d\theta </m>.
+          </p>
+        </hint>
+      </problem>
+
+    </paragraphs>
+  </section>
+
+  <section  xml:id="SECTIONProbs10">
+    <title>Homework #10</title>
+    <p>
+      <alert>Volumes:</alert> As we stated before and as you have
+      seen, we have been focusing on areas to help us understand
+      properties of definite integrals.  However, this idea of adding
+      infinitesimal quantities can be applied in a number of other
+      applications.  Keep in mind our general strategy of applying a
+      relatively simple formula on an infinitely small piece and then
+      integrating (adding) these infinitely small quantities.  Take,
+      for example, the volume of the following box.
+    </p>
+    <image source="IC/RectSolid.png" width="30%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      You probably remember the volume of this box as length times
+      width times height.  Let<rsq/>s restate the volume in this way
+      <me>
+        V\text{olume of box}=a\text{rea of face}\times t\text{hickness}
+      </me>
+    </p>
+
+    <p>
+      The advantage of thinking this way is that it applies to more
+      general objects.  For example, the volume of the following
+      circular cylinder and prism follow the same formula
+    </p>
+    <image source="IC/CylAndPrism.png" width="80%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <me>V\text{olume of cylinder}=a\text{rea of face}\times t\text{hickness}=\pi r^2T</me>
+      <me>V\text{olume of prism}=a\text{rea of face}\times t\text{hickness}=\frac{1}{2}bhT</me>
+    </p>
+    <p>
+      This idea even applies to <q>slabs</q> that have an irregular face.
+    </p>
+    <image source="IC/IrregSlab.png" width="50%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <me>V\text{olume of slab}=a\text{rea of face}\times t\text{hickness}</me>
+    </p>
+    <p>
+      Combining this formula with our idea of dividing and integrating
+      provides a way to compute the volumes of more general solids.  For
+      example, if you use the following cone to fill the corresponding
+      cylinder, it seems that it takes three cones to fill the cylinder.
+    </p>
+    <image source="IC/ConeCyl.png" width="80%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      Let<rsq/>s verify this.  We know that the volume of the cylinder
+      is given by <m>\pi R^2H</m>.  We need to show that the volume of
+      the cone is <m>1/3</m> of that.  With this in mind, we will put
+      in a vertical axis, label it <m>y</m>, and divide the cone into
+      infinitely thin slices.  As before, we will only draw one
+      generic slice, but you must imagine that this cone is comprised
+      of infinitely many such slices stacked.
+    </p>
+    <image source="IC/CylByDiscs.png" width="50%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      Drawing this generic slice separately (remember our insistence
+      on this), we can compute its volume.
+    </p>
+    <image source="IC/ConeSlice2.png" width="50%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <me>V\text{olume of slice}=a\text{rea of face}\times t\text{hickness}=\pi r^2dy</me>
+    </p>
+    <p>
+      Integrating these volumes, we get <me>V\text{olume of
+      cone}=\int^H_{y=0}{\pi r^2\dx{y}}</me> What is left now is to
+      put <m>r</m> in terms of <m>y</m> so the integral can be
+      computed.  This can be done by noticing that we have similar
+      triangles.
+    </p>
+    <image source="IC/SimilarTriangles.png" width="50%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      This gives us the proportion <me>\frac{r}{y}=\frac{R}{H}</me> So
+      <m>r=\frac{R}{H}y</m>.
+    </p>
+    <exercise xml:id="PROBLEMConeVolume">
+      <title>The Volume of a Cone</title>
+      
+      <statement>
+        <p>
+          <idx><h>Volume</h><h>cone is <m>1/3</m> of cylinder</h></idx>
+          
+          Substitute this value for <m>r</m> into the integral and
+          show that the volume of the cone is, in fact, 1/3 the volume
+          of the cylinder.
+        </p>
+      </statement>
+    </exercise>
+
+    <problem  xml:id="PROBLEMSqBasePyramid">
+      <title>The Volume of a Square Based Pyramid</title>
+      <idx><h>Drills</h></idx>
+      <idx><h>Volume</h><h>of a square based pyramid</h></idx>
+      <task>
+        <statement>
+          <p>
+            Use the same idea as above to show that the volume of a
+            square based pyramid is <m>1/3</m> the volume of the box
+            with the same base and height
+          </p>
+          <image source="IC/PyrBox.png" width="50%">
+            <shortdescription></shortdescription>
+          </image>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            The Moscow Mathematical Papyrus (circa. 1850 BC) provided
+            a formula for the volume of a truncated square based
+            pyramid (called a frustum of a pyramid).  Written in
+            modern terms we have that volume of the following
+            truncated pyramid
+          </p>
+          <image source="IC/Frustum.png" width="50%">
+            <shortdescription></shortdescription>
+          </image>
+          <p>
+            is given by
+
+            <men xml:id="EQUATIONFrustum">V=\frac{h}{3}\left(a^2+ab+b^2\right).</men>
+
+            The papyrus does not indicate how this was obtained.  Use
+            calculus to verify this formula.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Verify
+            <xref ref="EQUATIONFrustum">equation</xref>
+            by computing the volume of the frustum and the difference
+            between two pyramids.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Begin by adding in the part of the pyramid that was cut
+            off to make the frustum.
+          </p>
+        </hint>
+      </task>
+    </problem>
+    <p>
+      <url href="https://www.britannica.com/biography/Cicero"
+           visual="https://www.britannica.com/biography/Cicero">Marcus
+      Tullius Cicero</url> (106-43 BC) is considered to be one of the
+      greatest orators and philosophers of the late <url
+      href="https://www.britannica.com/place/Roman-Republic"
+      visual="https://www.britannica.com/search?query=Roman+Republic">Roman
+      Republic</url> .  When he was quaestor (a Roman official) in
+      Syracuse (Sicily) in 75 BC, he set out to find the tomb of the
+      great Greek mathematician <url
+      href="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+      visual="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/">Archimedes</url> (287<ndash/>212 BC)
+      who died during the Roman siege of the city 137 years earlier.
+      Local Syracusans denied any knowledge of his grave, but when
+      Cicero discovered a tombstone, overgrown with brambles and
+      thorns, bearing the following symbol
+    </p>
+    <image source="IC/ArchimedesGraveSymbol.png" width="30%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      he knew that he had found the elusive grave of Archimedes.
+    </p>
+    <p>
+      How did Cicero surmise that this was the grave of Archimedes?
+      It seems that out of all of Archimedes works, he was proudest of
+      his treatise <pubtitle>On the Sphere and the Cylinder</pubtitle>.  In it,
+      Archimedes proves that the volume and surface area of a sphere
+      is 2/3 that of its circumscribed cylinder.  He was so proud if
+      this, that he instructed that this be carved in his tombstone.
+      This leads to the modern formulas for the volume and surface
+      area of a sphere of radius <m>r</m>
+
+      <me>\text{Volume}=\frac{2}{3}\left(\pi r^2\cdot 2r\right)=\frac{4}{3}\pi r^3</me>
+      <me>\text{Surface area}=\frac{2}{3}\left(2\pi r\cdot 2r+2\cdot \pi r^2\right)=4\pi r^2</me>
+    </p>
+
+    <p>
+      The way in which Archimedes discovered these formulas has led
+      some to call him the inventor of integral calculus.  This claim
+      is arguable, but at the very least, his techniques certainly
+      were a precursor to integral calculus.  While we won<rsq/>t go
+      into Archimedes<rsq/> exact method, we will use integral
+      calculus to derive these formulas for volume and surface area.
+      We will focus of the volume now and come back to the surface
+      area later.  To compute this volume, we will consider that a
+      sphere of radius <m>r</m> can be generated by revolving the
+      curve <m>y=\sqrt{r^2-x^2}</m> about the <m>x</m>-axis.
+    </p>
+    <image source="IC/SphereVol.png" width="40%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      We will draw and label a generic rectangle of width
+      <m>\dx{x}</m> and height <m>y</m> and compute the volume of the
+      disk generated by revolving this rectangle about the
+      <m>x</m><ndash/>axis.  As before, we will draw and label the disk on
+      the side.
+    </p>
+    <image source="IC/SphereVol2.png" width="50%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <me>\text{Volume of disk}=\pi y^2\dx{x} </me>
+      <men xml:id="EQUATIONSphereVolumeDiscs">\text{Volume of sphere}=\int^r_{x=-r}{\pi y^2\dx{x}} </men>
+    </p>
+    <p>
+      Again, we insist that you go through this process (including
+      drawing all of the pictures) instead of trying to memorize some
+      formula.  Admit it, with the disk drawn and labeled, wasn<rsq/>t
+      determining the volume of disk relatively easy.  The integral
+      only came in when we wanted to <q>add up</q> the volumes of all
+      of the disks together.
+    </p>
+    <exercise xml:id="PROBLEMSphereVolume">
+      
+      <statement>
+        <p>
+          <idx><h>Volume</h><h>of a sphere</h></idx> Compute <xref
+          ref="EQUATIONSphereVolumeDiscs">integral</xref> to show that the
+          volume of the sphere is, in fact, <m>\frac{4}{3}\pi r^3</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise xml:id="PROBLEMCycloidVolume">
+      
+      <statement>
+        <p>
+          <idx><h>Volume</h><h>of revolution</h><h>the cycloid</h></idx>
+
+          Find the volume of the solid generated by revolving one arch
+          of the following cycloid about the <m>x</m> axis.
+        </p>
+        <image source="IC/CycloidArea.png" width="90%">
+          <shortdescription></shortdescription>
+        </image>
+        <p>
+
+          <md>
+            <mrow>x=a\left(\theta -{\sin \theta }\right)\amp{}\amp{} y=a\left(1-{\mathrm{cos} \theta }\right)</mrow>
+          </md>
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      Of course, this technique can be applied to find the volume of a
+      more general <q>solid of revolution.</q>
+    </p>
+
+    <exercise xml:id="PROBLEMGenSolidOfRevX">
+      
+      <introduction>
+        <p>
+          <idx><h>Volume</h><h>of revolution</h><h>general</h></idx>
+
+          Consider the following region bounded by the curves
+          <m>y=y_1(x)</m> and <m>y=y_2(x)</m> and a generic rectangle
+          of width <m>dx</m> inside it.
+        </p>
+        <image source="IC/GenVolRevX.png" width="70%">
+          <shortdescription></shortdescription>
+        </image>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Draw and label the thickness and inside and outside radii
+            of the <q>washer</q> created by revolving this generic
+            rectangle about the <m>x</m>-axis.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Use the result to show that the volume of the solid generated by
+            revolving this region about the <m>x</m>-axis is given by
+            
+            <me>\pi \int^b_{x=a}{\left(y^2_2-y^2_1\right)\dx{x}}</me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            To emphasize that you should use the process and not
+            memorize a formula, find the integral that will compute
+            the volume of the solid generated by revolving this region
+            about a horizontal line <m>y=c</m> not passing through the
+            region.  You can assume for the sake of argument that the
+            line lies below the region.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <exercise xml:id="PROBLEMGenSolidOfRevY">
+      
+      <introduction>
+        <p>
+          <idx><h>Volume</h><h>of revolution</h><h>general</h></idx>
+
+          Consider the following region bounded by the curves
+          <m>x=x_1\left(y\right)</m> and <m>x=x_2\left(y\right)</m>
+          and the vertical line <m>x=c</m> to the left of this region.
+        </p>
+        <image source="IC/GenVolRevY.png" width="70%">
+          <shortdescription></shortdescription>
+        </image>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Draw and label the washer created by revolving the
+            horizontal rectangle around the line <m>x=c</m> and use
+            this to find a formula for the volume of this washer.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Integrate your answer from part a. to show that the volume
+            of the solid formed by revolving the region about the line
+            <m>x=c</m> is given by
+            
+            <me>\pi \int^k_{y=h}{{[\left(x_2-c\right)}^2-{\left(x_1-c\right)}^2]\dx{y}}</me>
+          </p>
+        </statement>
+      </task>
+
+    </exercise>
+
+  </section>
+
+  <section  xml:id="SECTIONProbs11">
+    <title>Homework #11: Surface Area and Arc Length</title>
+    <p>
+      Recall that we mentioned that in his treatise <pubtitle>On the
+      Sphere and the </pubtitle>Cylinder, Archimedes not only showed
+      that the sphere had <m>2/3</m> the volume of its circumscribing
+      cylinder, but it also had <m>2/3</m> the surface area.  Again,
+      we will not duplicate how Archimedes did it, but we will verify
+      it with Calculus.
+    </p>
+    <p>
+      Surface area poses a bit more of a challenge than volume.  This can be illustrated by the following two boxes
+    </p>
+    <image source="IC/SkewedBox.png" width="90%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      The boxes have the same base and same height, so they have the
+      same volume.  However, the slanted box clearly has more surface
+      and could be stretched as far as you like, so there really is no
+      limit to how large the surface area could be made.  The slant
+      makes a difference in surface area.  To see this more carefully,
+      we will need to first develop the notion of arc length.
+    </p>
+
+    <p>
+      You have already been exposed to arc length in differential
+      calculus.  Recall that in looking at the catenary, we had that
+      the hanging chain satisfied the equation
+
+      <me>\frac{dy}{dx}=\frac{ws}{H}.</me>
+
+      where <m>w,H</m> were the weight density of the chain and
+      horizontal tension, respectively, and <m>s</m> is the length of
+      the chain from the lowest point to <m>(x,y)</m>.  We then
+      differentiated and applied the Pythagorean Theorem to the
+      <q>differential</q> triangle
+    </p>
+    <image source="IC/DiffTri2.png" width="30%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <me>\dx{s}=\sqrt{(\dx{x})^2 + (\dx{y}^2}</me>
+    </p>
+    <p>
+      We will exploit this to look at the arc length of a curve.
+      Specifically, suppose we have a curve from point
+      <m>A=(x_1,y_1)</m> to point <m>B=(x_2,y_2)</m> and want to
+      compute the length of this curve <m>s</m>.
+    </p>
+    <image source="IC/ArcLenth1.png" width="90%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      If we divide this curve into infinitely small segments as above,
+      then we can compute its length by integrating the lengths of
+      these segments.  In other words, we have
+
+      <me>s=\int^B_{X=A}\dx{s}</me>
+      where <m>X</m> denotes a generic point <m>(x,y)</m> on the curve.  Using our infinitesimal Pythagorean Theorem, we have
+      <me>s=\int^B_{X=A}\dx{s}=\int^B_{X=A}{\sqrt{{\left(dx\right)}^2+{\left(dy\right)}^2}}</me>
+
+      To actually compute this integral (via the Fundamental Theorem),
+      we need to put this integral into a form that we can
+      anti-differentiate.  For example, we could put everything in
+      terms of <m>x</m> or in terms of <m>y</m> yielding these two
+      possibilities
+
+      <me>
+        s=\int^B_{X=A} \sqrt{\left(1+{\left(\dfdx{y}{x}\right)}^2\right)}
+        \abs{\dx{x}}=\int^B_{X=A} {\sqrt{\left(\left(\dfdx{x}{y}\right)^2+1\right)}}
+        \abs{\dx{y}}
+      </me>
+      The absolute value is necessary since we are factoring out
+      <m>\sqrt{{\left(dx\right)}^2}</m> or
+      <m>\sqrt{{\left(dy\right)}^2}</m>.  In practice, if <m>x</m> is
+      always increasing then <m>dx>0</m> and so the absolute value
+      isn<rsq/>t necessary.  The same applies to <m>y</m>.  In many
+      applications, this will be the case, but you should be wary that
+      it can happen.
+    </p>
+
+    <exercise>
+      
+
+      
+      <task>
+        <statement>
+          <p>
+            
+
+            Consider the quarter circle given by
+            <m>y=\sqrt{1-x^2},</m> <m>-\frac{1}{\sqrt{2}}\le x\le
+            \frac{1}{\sqrt{2}}</m>.  Since the circumference of the
+            unit circle is <m>2\pi </m>, then the length of this
+            quarter circle should be <m>\frac{\pi }{2}</m>.  Use an
+            integral to verify this result.  [There is a reason we
+            didn<rsq/>t have you compute the length of the entire
+            semicircle <m>y=\sqrt{1-x^2},</m> <m>-1\le x\le 1</m>.  If
+            you can<rsq/>t see what it is, don<rsq/>t worry, we will
+            come back to it later.]
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Suppose we tried to compute the length of a quarter of the
+            circle in the following way.
+            <me>
+              \int^{(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})}_{X=(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})}{\sqrt{{\left(\frac{dx}{dy}\right)}^2+1}dy}=\int^{\frac{1}{\sqrt{2}}}_{y=\frac{1}{\sqrt{2}}}{\sqrt{{\left(\frac{dx}{dy}\right)}^2+1}\dx{y}}=0
+            </me>
+            What is the problem?
+          </p>
+        </statement>
+      </task>
+
+    </exercise>
+
+    <p>
+      Again, there is real temptation to try to memorize the two
+      formulas
+      <me>s=\int^B_{X=A}{\sqrt{1+{\left(\frac{dy}{dx}\right)}^2}\
+      |dx|}=\int^B_{X=A}{\sqrt{{\left(\frac{dx}{dy}\right)}^2+1}\
+      |dy|}</me>
+
+      but we urge you not to.  First, why try to remember two
+      formulas, when one just needs to remember the Pythagorean
+      Theorem?
+      <me>s=\int^B_{X=A}{ds}=\int^B_{X=A}{\sqrt{{\left(dx\right)}^2+{\left(dy\right)}^2}}</me>
+
+      This seems much more natural.  At this point, it is just a
+      matter of determining what variable you wish to put everything
+      in terms of.  The variable doesn<rsq/>t even need to be <m>x</m>
+      or <m>y</m>.  For example, suppose we have <m>x=x\left(u\right)\
+      y=y\left(u\right),u_0\le u\le u_1</m>.  So we don<rsq/>t
+      need to deal with absolute values, let<rsq/>s assume that the
+      parameter <m>u</m> is always increasing so that <m>du>0</m>.
+      Then we could put everything in terms of <m>u</m>.
+
+      <me>s=\int^B_{X=A}{ds}=\int^B_{X=A}{\sqrt{{\left(dx\right)}^2+{\left(dy\right)}^2}}=\int^{u_1}_{u=u_0}{\sqrt{{\left(\frac{dx}{du}\right)}^2+{\left(\frac{dy}{du}\right)}^2}du}</me>
+    </p>
+
+    <exercise>
+      
+      <statement>
+        <p>
+
+          Use the parameterization <m>x=\cos( \theta)</m>,
+          <m>y=\sin( \theta), 0\le \theta \le 2\pi </m> to verify that
+          the circumference of the unit circle is <m>2\pi </m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      
+      <statement>
+        <p>
+
+          Here is another interesting fact about the cycloid.  Sir
+          Christopher Wren (best known for the buildings he designed
+          after the great fire of London in 1666, including
+          St. Paul<rsq/>s Cathedral), showed in 1658 that the length
+          of one arch of the cycloid is 8 times the radius of the
+          generating circle.  He did this without calculus, but we
+          will use integration to verify his result.  Consider the
+          following cycloid
+        </p>
+
+        <image source="IC/CycloidArea.png" width="90%">
+          <shortdescription></shortdescription>
+        </image>
+        <p>
+          <me>x=a\left(\theta -\sin(\theta)\right)</me>,
+          <me> y=a\left(1-\cos( \theta)\right)</me>
+
+          Show that the length of one arch of the cycloid is <m>8a</m>.
+
+        </p>
+      </statement>
+    </exercise>
+
+  </section>
+
+  <section  xml:id="SECTIONProbs12">
+    <title>Homework #12: Volumes by Shells and Kinetic Energy</title>
+    <p>
+      As you no doubt noticed, when we had to compute the volume of a
+      solid generated by revolving a region about the <m>x</m>-axis
+      (or any horizontal line), we obtained an integral with <m>dx</m>
+      in it, which meant that we would put everything in terms of
+      <m>x</m>.  Likewise, when we revolved about the <m>y</m>-axis,
+      we had to put everything in terms of <m>y</m>.  Sometimes this
+      is not practical or leads to an undesirable integral.  Consider
+      the following example of the region bounded by <m>y=0</m> and
+      <m>y=3(x-x^3)</m> revolved about the <m>y</m>-axis.  Going
+      through our set up (Yes, we must do it too!), we have the
+      following generic rectangle revolved around to create a washer.
+    </p>
+    <image source="IC/VolsByShells1.png" width="70%">
+      <shortdescription></shortdescription>
+    </image>
+    <!-- \includegraphics*[width=4.00in, height=2.42in, trim=0.75in 1.43in 1.00in 0.00in]{image41} -->
+    <p>
+
+      <md>
+        <mrow>
+          \text{Volume of washer}\amp{}=\text{Volume of
+          disk}-\text{volume of hole}
+        </mrow>
+        <mrow>
+          \amp{}=\pi x^2_2 \dx{y}-\pi x^2_1 \dx{y}
+        </mrow>
+        <mrow>
+          \amp{}=\pi
+          \left(x^2_2-x^2_1\right)\dx{y}
+        </mrow>
+      </md>
+
+      <me>
+        \text{Total Volume}=\int^{\max(y)}_{y=0}{\pi
+        \left(x^2_2-x^2_1\right) \dx{y}}
+      </me>
+    </p>
+    <p>
+      This set up (with the picture) was really the easy part.  The
+      harder part is putting everything in terms of <m>y</m> and
+      integrating.  For instance, we would need to solve
+      <m>y=3(x-x^3)</m> for <m>x</m> in terms of <m>y</m>.
+      Furthermore, we would need to figure out the maximum value of
+      <m>y=3\left(x-x^3\right)</m> on the interval <m>[0,1]</m>.
+    </p>
+    <p>
+      All of this is doable, but inconvenient.  What would be
+      preferable would be to leave everything in terms of <m>x</m>,
+      but this would entail drawing a vertical box instead.
+    </p>
+
+    <image source="IC/VolsByShells2.png" width="80%">
+      <shortdescription></shortdescription>
+    </image>
+    <!-- \includegraphics*[width=4.00in, height=2.42in, trim=0.75in 1.43in 1.00in 0.00in]{image42} -->
+    <p>
+      If we were to treat the right-hand object as a very tall washer
+      with inside radius <m>x</m>, outside radius <m>x+\dx{x}</m>, and
+      height <m>y</m>, we would get its volume to be
+
+
+
+<md>
+<mrow>
+        \pi \left({\left(x+\dx{x}\right)}^2-x^2\right)y\amp{}=\pi
+        \left(x^2+2x \dx{x}+{\left(\dx{x}\right)}^2-x^2\right)y
+</mrow>
+<mrow>
+\amp{}=\pi \left(2x\dx{x}+{\left(\dx{x}\right)}^2\right)y
+</mrow>
+</md>
+
+      Recalling our reasoning with the Product Rule, we can ignore
+      <m>{\left(\dx{x}\right)}^2</m> as it is infinitely small
+      compared to <m>\dx{x}</m>, so that the volume of this tall
+      washer is <me> 2\pi xy \dx{x}</me> which we could then integrate
+      to obtain
+
+      <md>
+        <mrow>\text{Total Volume}=\int^1_{x=0}{2\pi xy \dx{x}}\amp{}=2\pi
+        \int^1_{x=0}{x(3\left(x-x^3\right)\dx{x}}</mrow>
+        <mrow>\amp{}=6\pi \int^1_{x=0}{x^2-x^4}
+        \dx{x}=6\pi \left(\frac{1}{3}-\frac{1}{5}\right)</mrow>
+        <mrow>\amp{}=\frac{12\pi }{15}</mrow>
+      </md>
+
+    </p>
+    <p>
+      If you feel as funny (or perhaps more) about ignoring the
+      <m>{\left(\dx{x}\right)}^2</m> as you did with the product rule,
+      there is another way to look at this that might help your
+      queasiness and provide a better way of remembering what to do in
+      this situation.  Basically, instead of calling the revolution of
+      the generic rectangle a tall washer, we will call it a
+      (cylindrical) shell.  This sounds somewhat silly, but it really
+      points out the difference.  For a washer, the height is
+      infinitesimal, whereas for a shell, the thickness of the wall is
+      infinitesimal.  For a physical analogy, this is the difference
+      between an actual metal washer and a piece of metal tubing.  To
+      figure out the volume of the tubing (shell), we can slice it
+      open and flatten it out into a rectangular piece of metal.  This
+      is not so easily done with a washer.  This provides a shortcut
+      (and device) for computing the volume of a shell; just compute
+      the volume of the flattened version.
+    </p>
+    <image source="IC/VolsByShells3.png" width="80%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      Using the flattened-out version, we have that the volume of
+      the shell is given by
+      <md>
+        <mrow>
+          Volume of shell&amp;=length\cdot height\cdot thickness
+        </mrow>
+        <mrow>
+          \amp{}=circumference\cdot
+          height\cdot thickness
+        </mrow>
+        <mrow>
+          \amp{}=2\pi xy \dx{x}
+        </mrow>
+      </md>
+      as we obtained before.
+    </p>
+    <p>
+      Actually, a similar formula works for any washer.
+      <md>
+        <mrow>
+          \text{Volume of a washer}\amp{}=\pi \left(x^2_2-x^2_1\right)\dx{y}=\pi
+          \left(x_2+x_1\right)\left(x_2-x_1\right)\dx{y}
+        </mrow>
+        <mrow>
+          \amp{}=2\pi
+          \frac{\left(x_2+x_1\right)}{2}\dx{y}\left(x_2-x_1\right)
+        </mrow>
+        <mrow>
+          \amp{}=\text{average
+          circumference}\cdot \text{height}\cdot \text{thickness}.
+        </mrow>
+      </md>
+
+    </p>
+
+    <p>
+      While this is interesting geometrically, it does not help with
+      computing an integral using washers.
+    </p>
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          Consider the following region bounded
+          by the curves <m>y=y_1(x)</m> and <m>y=y_2(x)</m>
+        </p>
+        <image source="IC/VolsByShells4.png" width="60%">
+          <shortdescription></shortdescription>
+        </image>
+        <!--           \includegraphics*[width=4.53in, height=3.31in, trim=0.47in 0.00in 1.52in 0.09in]{image43} -->
+      </introduction>
+
+      <task>
+        <statement>
+          <p>
+            Draw and label a generic vertical rectangle in this region
+            and draw and label the shell generated by revolving this
+            rectangle about the vertical line <m>x=c</m> to the left
+            of the region.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Compute the volume of this shell and integrate it to show
+            that the volume of the solid generated by revolving the
+            region about the line <m>x=c</m> is given by
+
+            <me> 2\pi \int^b_{x=a}{\left(x-c\right)\left(y_2-y_1\right)\dx{x}}</me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            In HW \# 11 we found the surface area of a torus formed a
+            circle of radius <m>b</m>, whose center revolves around a
+            line distance <m>a>b</m> away.
+          </p>
+
+          <p>
+            Specifically, consider the following torus generated by
+            revolving the circle <m>x^2+y^2=b^2</m> about the line
+            <m>x=-a.</m>
+          </p>
+          <image source="IC/TorusByShells1.png" width="90%">
+            <shortdescription></shortdescription>
+          </image>
+
+
+          <!--           <m>{}{}{}</me>{}{}{}</m>\includegraphics*[width=6.32in, height=2.79in, trim=0.00in 0.61in 0.00in 0.00in]{image44} -->
+
+          <p>
+
+            Use shells to show that the volume of this torus equals the
+            area of the small circle times the circumference of the
+            circle generated by revolving the center of this circle
+            around the line.
+          </p>
+          <aside>
+            <title>Historical Background</title>
+            <p>
+              This resulet was derived by Johannes Kepler (1571-1630)
+              and is a special case of a theorem by Pappus of
+              Alexandria (290<ndash/>350 AD).
+            </p>
+          </aside>
+          
+        </statement>
+
+        <hint>
+          <p>
+            If you utilize what you already know about symmetry and
+            areas, this problem can be done without having to actually
+            compute an integral.  Work smarter, not harder!
+          </p>
+        </hint>
+      </task>
+    </exercise>
+    
+    <p>
+      So, a natural question arises, <q>Which should I use, washers or
+      shells?</q> The answer is that you can use either one; sometimes
+      it is more convenient to use one over the other, other times it
+      really doesn<rsq/>t matter.  The real question you need to ask
+      in a particular problem is, ``Is it better to put things all in
+      terms of <m>x</m> or in terms of <m>y</m>.  This will determine
+      if you want to utilize a vertical rectangle (of width
+      <m>\dx{x}</m>) or a horizontal rectangle (of width
+      <m>\dx{y}</m>).  This will determine whether washers or shells
+      are more appropriate.
+    </p>
+
+
+    <!--       \textbf{Example:  }Consider the following region bounded by <m>y=\sqrt{1-x}, y=x, y=0</m> -->
+    <example>
+
+      <image source="IC/VolsByShells5.png" width="40%">
+        <shortdescription></shortdescription>
+      </image>
+      <!--     \includegraphics*[width=4.06in, height=2.43in, trim=2.56in 1.39in 1.56in 2.03in]{image45} -->
+
+      <p>
+        If we were to draw a vertical rectangle involving
+        <m>\dx{x}</m>, then any integral would, of necessity, need to
+        be divided into two separate integrals to compute, since the
+        <m>y</m> coordinate of the upper point on the rectangle
+        changes from one curve to the other.  Utilizing, a horizontal
+        rectangle would circumvent this problem.  However, we would
+        need to be prepared to put everything in terms of <m>y</m>
+        instead of <m>x</m>.  Luckily, these two equations don<rsq/>t
+        look that bad with regard to this.  We would still need to
+        find the point of intersection, but that would have been the
+        case with a vertical rectangle as well.
+      </p>
+    </example>
+
+    <exercise>
+      
+
+     
+
+      <statement>
+        <p>
+     
+
+          Find the volumes of the solids generated by revolving this
+          region about the <m>x</m>-axis and <m>y</m>-axis utilizing
+          horizontal rectangles.
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      <alert> Other Applications</alert>
+    </p>
+    <p>
+
+      <alert>The Tautochrone</alert>
+      You may have noticed that we keep bringing up the cycloid in a
+      number of problems involving areas, arc lengths, volumes, and
+      centers of mass.  As we said, this curve has fascinated
+      mathematicians for a long time and many of these elegant results
+      were cleverly obtained before the invention of calculus.  We
+      will now see how the cycloid was utilized to address a more
+      practical problem.
+    </p>
+
+    <p>
+      In the 1600<rsq/>s there was race among naval <q>superpowers</q>
+      (Britain, France, Spain, Holland, etc.) to develop a way of
+      measuring longitude at sea.  Measuring latitude was relatively
+      easy and could be accomplished by measuring the angle of
+      elevation of the sun or stars.  Before longitude could be
+      measured accurately, ships would sail until they reached the
+      correct latitude of a destination and then sailed east or west
+      until they hit the destination.  As such, there were monetary
+      prizes awarded for anyone who develop an accurate way of
+      measuring longitude at sea.  For example, the Longitude Act,
+      issued in Britain in 1714 offered a prize of up to
+      <m>£20,000</m> (about <m>£5.1</m> million or $<m>6.1</m> million
+      in 2022 currency) for anyone who could measure longitude to an
+      accuracy of half a degree.
+    </p>
+
+    <p>
+      Since longitude is measured by <q>time</q> zones, then it became
+      necessary to develop an accurate way of measuring time at sea.
+      A regular pendulum clock, invented by the Dutch mathematician,
+      scientist, and inventor Christiaan Huygens (1629-1695), utilized
+      the fact that the oscillation of a pendulum is regular as long
+      as it maintains the same amount of <q>swing</q> per oscillation.
+      This made for an accurate timepiece on land, but it was not
+      accurate at sea where a moving deck would make the pendulum
+      swing at different angles and thus not have a constant period.
+      To remedy this, Huygens developed a pendulum that would follow a
+      tautochrone (a <q>same time</q> curve where a pendulum,
+      exclusively under the influence of gravity, following that path
+      would take the same amount of time to reach the bottom, no
+      matter where it started on the curve).  Huygens showed that an
+      inverted cycloid was such a tautochrone.
+    </p>
+    <image source="IC/Tautochrone2.png" width="60%">
+      <shortdescription></shortdescription>
+    </image>
+    <!--     \includegraphics*[width=3.87in, height=1.50in, trim=0.00in 0.29in 0.00in 0.00in]{image46} -->
+
+
+    <p>
+      A pendulum following the path of an inverted cycloid will take
+      the same amount of time to reach the bottom no matter where it
+      starts.
+      <!-- Image from -->
+      <!--       http://www.mathwords.com/t/t\_assets/tautochrone.gif -->
+    </p>
+
+    <p>
+      Huygens then developed a pendulum clock which would do this.  He
+      published his work in 1673 in his book <pubtitle>Horologium
+      Oscillatorium: sive de motu pendulorum ad horologia aptato
+      demostrationes geometricae</pubtitle> (The Pendulum Clock: or
+      geometrical demonstrations concerning the motion of pendula as
+      applied to appears below.
+    </p>
+    <image source="IC/TautochroneDesign.png" width="40%">
+      <shortdescription></shortdescription>
+    </image>
+
+    <p>
+      To get the pendulum to swing along a cycloidal path,
+      Huygen<rsq/>s proved that if a flexible pendulum wraps around two
+      flaps shaped like arches of a cycloid, then the bottom of the
+      pendulum will trace a cycloid itself as seen below.
+    </p>
+    <image source="IC/Tautochrone2.png" width="46%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+
+      This
+      curve traced out is called the involute (of the cycloid).
+    </p>
+
+    <p>
+      In practice, the clock did not work any more accurately than a
+      regular pendulum clock as it assumed the only force involved was
+      gravity, whereas a clock at sea was subject to many more forces
+      which could not be ignored.  Subsequently, the Englishman John
+      Harrison (1693-1776), a Yorkshire carpenter, invented a
+      chronometer which ran on springs and proved to be very accurate.
+    </p>
+
+    <p>
+      Even still, many mathematicians cited Huygens work on this as
+      being very elegant mathematically. Furthermore, Huygens
+      developed his mathematics without calculus as it hadn<rsq/>t
+      been invented (discovered?) yet.  We will not prove that the
+      involute of a cycloid is a cycloid, but we will utilize calculus
+      to prove Huygens<rsq/> claim that the cycloid is, in fact, a
+      tautochrone.
+    </p>
+    <p>
+      To start, recall that the speed at which the pendulum is
+      traveling is given by <m>v=\frac{ds}{dt}</m> where <m>s</m> is
+      the arc length traveled and <m>t</m> is time.  For simplicity,
+      we will let the radius of the circle generating the cycloid be
+      <m>\frac{1}{2}</m>.
+    </p>
+    <exercise>
+      
+
+    
+      <statement>
+        <p>
+          Show that the total
+          time it takes for the pendulum to move along the (inverted)
+          cycloid
+          <me>P(\theta ) = \ParamEqThree
+          {\frac{1}{2}\left(\theta -{\sin
+          \theta  }\right)}
+          {\frac{1}{2}\left(1-{\cos
+          \theta}\right)}
+          {{\theta }_0\le \theta \le \pi }</me>
+          <!-- <me> x=\frac{1}{2}\left(\theta -{\sin \theta  }\right)</me> -->
+          <!-- <me> y=\frac{1}{2}\left(1-{\cos \theta}\right)</me>  -->
+          <!-- <me> {\theta }_0\le \theta \le \pi </me>  -->
+          from a      starting position <m>\theta ={\theta }_0</m> to the bottom of the
+          cycloid is given by
+          <me> \int^{\pi }_{\theta ={\theta
+          }_0}{\frac{ds}{v}}=\int^{\pi }_{\theta ={\theta
+          }_0}{\frac{{\sin \left(\frac{\theta }{2}\right) }}{v}}
+          d\theta </me>
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      At this point we<rsq/>ve hit an impasse, as the speed of the
+      pendulum <m>v</m> is not a constant.  Gravity will cause the
+      pendulum to speed up as it swings downward.  We will assume that
+      the pendulum does not swing too wide, not too fast, and ignore
+      air resistance.  Thus, the only force we will consider is due to
+      gravity and we will denote that by <m>mg</m>, where <m>m</m> is
+      the mass of the pendulum and <m>g</m> is the acceleration due to
+      gravity.  Below is a diagram of a pendulum following the path of
+      a cycloid with the forces at work.
+    </p>
+    <image source="IC/TautochoneForces1.png" width="40%">
+      <shortdescription></shortdescription>
+    </image>
+
+    <p>
+      The force due to gravity is always directed downward, so only a
+      portion of it moves the pendulum along the curve.  This
+      tangential force has a magnitude <m>ma</m> where
+      <m>a=\frac{dv}{dt}</m> is the (tangential) acceleration and is
+      obtained by projecting the gravitational force onto the tangent
+      line to the curve.  If we draw a differential triangle, we have
+      the following similar triangles.
+    </p>
+    <image source="IC/TautochroneForces2.png" width="30%">
+      <shortdescription></shortdescription>
+    </image>
+    <exercise>
+      
+
+    
+      <task>
+        <statement>
+          <p>
+            Use the fact that the two triangles are similar to show
+            that <m>g\dx{y}=ads</m> and use the fact that
+            <m>a=\frac{dv}{dt}</m> to conclude that <me> g\dx{y}=v
+            dv.</me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Integrate both sides from <m>\theta ={\theta }_0</m> to
+            <m>\theta </m> to show that if the pendulum starts from
+            rest at <m>\left(x\left({\theta }_0\right), y\left({\theta
+            }_0\right)\right)</m>, then the velocity at any point
+            <m>(x\left(\theta \right), y\left(\theta \right))</m> is
+            given by <me> v=\sqrt{2g\left(y\left(\theta
+            \right)-y\left({\theta }_0\right)\right)}</me>
+          </p>
+        </statement>
+      </task>
+
+    </exercise>
+
+    <p>
+      Substituting
+      this formula for <m>v</m> into our integral for the total time
+      traveled by the pendulum, we get
+
+      <me> \int^{\pi }_{\theta
+      ={\theta }_0}{\frac{{\sin \left(\frac{\theta }{2}\right)
+      }}{\sqrt{2g\left(y\left(\theta \right)-y\left({\theta
+      }_0\right)\right)}}} d\theta =\frac{1}{\sqrt{2g}}\int^{\pi
+      }_{\theta ={\theta }_0}{\frac{{\sin \left(\frac{\theta
+      }{2}\right) }}{\sqrt{y\left(\theta \right)-y\left({\theta
+      }_0\right)}}} d\theta
+      </me>
+    </p>
+
+    <p>
+      Before we proceed any further, notice that if we utilize the
+      appropriate trigonometric identity, we get
+      
+      <!-- <me> -->
+      <!--   y\left(\theta \right)=\frac{1}{2}\left(1-{\cos \theta -->
+      <!--   }\right)=\sin^{2}\left(\frac{\theta -->
+      <!--   }{2}\right) } -->
+      <!-- </me> -->
+
+      <md>
+        <mrow>
+          y\left(\theta\right)\amp{}=\frac{1}{2}\left(1-\cos(\theta)\right)=\sin^2\left(
+          \frac{\theta }{2}\right)
+        </mrow>
+        <mrow>
+          y\left(\theta_0\right)\amp{}=\frac{1}{2}\left(1-\cos(\theta_0)\right)=\sin^2\left(
+          \frac{\theta_0}{2}\right)
+        </mrow>
+      </md>
+      so our formula for the total time traveled by the pendulum from
+      <m>
+        \left(x\left({\theta }_0\right), y\left({\theta}_0\right)\right)
+        </m> 
+        to 
+        <m>\left(\frac{\pi }{2}, 1\right)</m>
+      becomes
+      <md>
+        <mrow>
+          \frac{1}{\sqrt{2g}}\int^\pi_{\theta ={\theta}_0}
+          \frac{\sin{\left(\frac{\theta}{2}\right) }}
+          {\sqrt{\sin^2\left(\frac{\theta}{2}\right) -
+          \sin^2\left(\frac{\theta_0}{2}\right)}}\dx{\theta}
+
+          \amp{}=\frac{1}{\sqrt{2g}}
+          \int^\pi_{\theta =\theta_0}
+          \frac{{\sin\left(\frac{\theta}{2}\right)}}
+               {\sqrt{\left(1-\cos^2\left(\frac{\theta}{2}\right)\right)
+               -\left(1-\cos^2\left(\frac{\theta_0}{2}\right)\right)}}\dx{\theta}
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{\sqrt{2g}}
+              \int^\pi_{\theta=\theta_0}
+               \frac{\sin\left(\frac{\theta }{2}\right)}
+                    {\sqrt{\cos^2\left(\frac{\theta_0}{2}\right)
+                      -{\cos^2\left(\frac{\theta}{2}\right)}}} \dx{\theta}
+        </mrow>
+      </md>
+    </p>
+    <p>
+      As formidable as this integral may look, bear in mind that
+      <m>{\theta }_0</m> is a constant.  Also, this looks ripe for a
+      substitution to make it easier on the eyes.  Specifically, what
+      if we let <m>u={\cos \left(\frac{\theta }{2}\right) }
+      </m>and <m>u_0={\cos \left(\frac{{\theta }_0}{2}\right)
+      }</m>
+    </p>
+    <exercise>
+      
+
+      <statement>
+        <p>
+          
+          
+          Perform this substitution and show that the time traveled by
+          the pendulum from <m>\left(x\left({\theta }_0\right),
+          y\left({\theta }_0\right)\right)</m> to <m>\left(\frac{\pi
+          }{2}, 1\right)</m> is given by <m>\frac{\pi }{\sqrt{2g}}</m>
+          which is independent of the starting point
+          <m>\left(x\left({\theta }_0\right), y\left({\theta
+          }_0\right)\right)</m>.  Thus, the cycloid really is a
+          tautochrone.
+        </p>
+      </statement>
+    </exercise>
+    <p>
+      <alert> Work and Kinetic Energy</alert>
+    </p>
+    <p>
+      If you go back to our proof that the cycloid is a tautochrone,
+      you will notice that we had the equation
+
+      <me> g\dx{y}=v \dx{v}</me>
+    </p>
+
+    <p>
+      If we multiply both sides by our mass <m>m</m> and integrate
+      from <m>\theta ={\theta }_0</m> to <m>\theta </m>, we get
+
+      <me> \int^{\theta }_{\theta ={\theta }_0}{mg\dx{y}}=\int^{\theta
+      }_{\theta ={\theta }_0}{mv\dx{v}}</me>
+      <me> mg\left(y\left(\theta \right)-y\left({\theta }_0\right)\right)=\frac{1}{2}mv^2\left(\theta \right)-\frac{1}{2}mv^2({\theta }_0)</me>
+    </p>
+    <p>
+      The left<ndash/>hand side is called the work done by gravity moving an
+      object from the height <m>y({\theta }_0)</m> to the height
+      <m>y(\theta )</m> and the right<ndash/>hand side is called the change
+      in kinetic energy from the beginning point
+      <m>\left(x\left({\theta }_0\right),y\left({\theta
+      }_0\right)\right)</m> to the terminal point
+      <m>\left(x\left(\theta \right),y\left(\theta \right)\right)</m>.
+      So, this equation really says that
+
+      <me> work=\text{change in kinetic energy}</me>
+
+      At some point, you may have heard the expression that energy is
+      the ability to do work.  Kinematically, this is what we just
+      showed.  We will explore these two concepts in more detail to
+      apply them to some natural questions that arise from things we
+      did before.
+    </p>
+    <p>
+      <alert>Work and Kinetic Energy</alert>
+    </p>
+
+    <p>
+      Suppose we apply a force of <m>5</m> newtons to move an object 2
+      meters (in that direction), then we will have done <m>5\cdot
+      2=10 </m> newton<ndash/>meters (joules) of work.  In general, if we
+      apply a force with magnitude <m>F</m> newtons to move an object
+      <m>m</m> meters in the direction of the force, then the amount
+      of work done by that force is <m>W=F\cdot m</m> newton-meters.
+      As stated in the example above, <m>mg\left(y\left(\theta
+      \right)-y\left({\theta }_0\right)\right)</m> was the amount of
+      work done by gravity moving a mass from a height of
+      <m>y\left({\theta }_0\right)</m> to a height of <m>y(\theta
+      )</m>.  Notice the <m>x</m> coordinate didn<rsq/>t matter as the
+      direction of the force was along the <m>y</m> axis.  But what if
+      we are not traveling in a straight line?
+    </p>
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+
+          Suppose we have a (tangential) force <m>F</m> moving a mass
+          <m>m</m> moving along a curve <m>C</m> from point <m>A</m>
+          to point <m> B</m>.  Let <m>P</m> denote a generic point on
+          the curve.
+
+          Let <m>s</m> denote arc length from point <m>A</m> to
+          <m>P</m> and <m>v=\frac{ds}{dt}</m> represent velocity
+          (speed) and <m>a=\frac{dv}{dt}=\frac{d^2s}{dt^2}</m>
+          acceleration.  Using Newton<rsq/>s Second Law which states
+          that force <m>F=ma=m\left(\frac{dv}{dt}\right)</m>, we have
+          that the work <m>w</m> done by <m>F</m> to move the mass
+          from <m>x=x_0</m> to <m>x=x_1</m> is given by
+
+          <me> w=\int^B_{P=A}{F ds}</me>
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Show that
+            <me> w=\frac{1}{2}mv^2\left| \begin{array}{c}
+            P=B \end{array}
+            \right.-\frac{1}{2}mv^2\left| \begin{array}{c}
+            P=A \end{array}
+            \right.=\text{change in k.e.}</me>
+          </p>
+
+          <p>
+            Note that the kinetic energy <m>\frac{1}{2}mv^2</m> is
+            measured in <m>kg\cdot
+            {\left(\frac{\text{meter}}{\text{second}}\right)}^2=\left(kg\cdot
+            \frac{\text{meter}}{{\text{second}}^2}\right)\text{meters}=\text{Newton
+            meters}</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            The Richard F. Caris Mirror Laboratory at the University
+            of Arizona uses a revolving oven to <q>spin cast</q> large
+            parabolic mirrors for reflective telescopes.  They load
+            borosilicate glass which has a density of
+            <m>2230\frac{\text{kilograms}}{\text{meter}^3}</m> into
+            the furnace and start spinning the furnace.  Let<rsq/>s
+            assume that the glass is a disk which measures <m>4 \text{
+            meters} </m> in radius and is <m>10 \text{ cm}</m> thick.
+          </p>
+          <p>
+            Compute the kinetic energy of the disk when it is rotating
+            around its axis at a rate of
+            <m>2\frac{\text{revolutions}}{\text{second}}</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Suppose you have a 100 horsepower motor that produces
+            <m>73505\frac{\text{Newton meters}}{\text{second}}</m> of
+            power.  How long will it take (in minutes) for this motor
+            to accelerate the disk from rest to
+            <m>2\frac{\text{revolutions}}{\text{second}}</m> ?
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </section>
+
+  <section  xml:id="SECTIONProbs13">
+    <title>Homework #13: Escape Velocity and Improper Integrals</title>
+    <p>
+      Many people have heard the term <q>escape velocity</q>.  A quick
+      look on the internet says that the escape velocity from the
+      surface of the earth is approximately <m>11.2
+      \frac{\text{km}}{\text{second}} </m>or about <m>33</m> times the speed of sound.
+      What does this mean and where did such a number come from?  The
+      key is our discovery that work can be obtained by looking at the
+      change in kinetic energy.  This also affords us a chance to
+      delve into a new topic: improper integrals.
+    </p>
+
+    <p>
+      First, we all know that if you throw a ball into the air, then
+      it will go up and come back down.  We actually showed in
+      <pubtitle>Differential Calculus: Practice Before Theory
+      </pubtitle>that, ignoring air resistance, if you throw a ball up
+      with an initial velocity of
+      <m>v_0\frac{\text{meters}}{\text{second}}</m>, then the maximum
+      height the ball attains is <m>\frac{v^2_0}{2g}</m> where
+      <m>g</m> is the acceleration due to gravity (which we presumed
+      was constantly equal to
+      <m>9.8\frac{\text{meters}}{\text{second}^2}</m>).  We noted that
+      this formula said that if we double the initial velocity, then
+      the ball will go 4 times as high, triple it it will go 9 times
+      as high, etc.  Is it possible to throw the ball up so fast that
+      it never comes back down.  The answer would be no if the
+      acceleration due to gravity remained constant at all altitudes,
+      which is what we assumed in the original problem.  This works
+      fine near the surface of the earth, but is not reasonable at
+      higher and higher altitudes.  In fact, Newton<rsq/>s Law of
+      Gravitation states that the magnitude of force of gravity
+      between two objects of masses <m>m</m> and <m>M</m> is given by
+      <m>\frac{GmM}{r^2}</m> where <m>g</m> is a constant referred to
+      as the universal gravitational constant and <m>r</m> is the
+      distance between the centers of mass of the two objects.  For
+      objects near the surface of the earth, <m>r</m> was so close to
+      constant that we assumed it to be.  This is not the case for our
+      projectile being propelled into outer space.  Surprisingly, the
+      amount of work that it takes to perform this task is finite and
+      this is where escape velocity comes in.
+    </p>
+
+    <p>
+      If we had an unlimited power supply, then we could rise at
+      whatever rate we wanted and still keep rising indefinitely.
+      Unfortunately, as with throwing a ball into the air, we can only
+      impart an initial velocity and hope it is fast enough to
+      overcome gravity indefinitely.  We have the means to deal with
+      this.
+    </p>
+
+    <p>
+      The key is remembering that the work done by a force <m>F</m>
+      moving a mass <m>m</m> along a straight line from point
+      <m>x=a</m> to point <m>x=b</m> is equal to the change in kinetic
+      energy.  In symbols it is
+
+      <me>\text{work} = \eval{\frac12 mv^2}{x}{b}-\eval{\frac12 mv^2}{x}{a}</me>
+    </p>
+
+    <p>
+      However, this was not the definition of work as work was simply
+      <m>\text{force}\cdot \text{distance}</m>.  We use Calculus in
+      case the force was not constant.
+    </p>
+
+    <exercise>
+      
+
+      <statement>
+        <p>
+          
+
+          Consider an object of mass <m>m</m> being launched from the
+          surface of a planet with mass <m>M</m> and radius <m>R</m>.
+          As we said, Newton<rsq/>s Law of Gravitation states that the
+          force due to gravity is given by
+
+          <me>-\frac{GmM}{r^2}</me>
+
+          where <m>G</m> is the universal gravitational constant and
+          <m>r</m> is the distance between the centers of mass of the
+          two objects. [We are assuming the positive <m>r</m> axis
+          points away from the planet so the force is negative.]  Show
+          that the work done by gravity in moving an object from the
+          surface of the planet to an arbitrary altitude of <m>B>R</m>
+          is given by -->
+          <me>GmM\left(\frac{1}{B}-\frac{1}{R}\right)</me>
+
+        </p>
+      </statement>
+      <hint>
+        <p>
+          You should get a negative number because gravity is doing a
+          negative amount of work in moving the object.
+
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
+      If we take <m>\limit{B}{\infty}{\left[GmM\left(\frac1B -\frac
+          1R\right)\right]} = -\frac{GmM}{R}</m>,
+      then this will represent the amount of work done by gravity
+      moving a mass from the surface of the planet <q>to infinity.</q>
+      In other words, the amount of work (and energy) it takes to
+      propel the object so it doesn<rsq/>t come back is finite.
+    </p>
+    <exercise>
+      
+
+      
+      <task>
+        <statement>
+          <p>
+            Assuming that the original velocity of the mass is
+            <m>v_0</m> and that the velocity <q>at infinity</q> will
+            be <m>0</m>, use the result of the previous problem and
+            the fact that the work done by gravity is equal to the
+            change in kinetic energy to show that the escape velocity
+            (the initial velocity needed to send an object into space
+            without coming back down, given no other propulsion) is
+            given by
+
+            <me>v_0=\sqrt{\frac{2GM}{R}}</me>
+
+          </p>
+
+          <p>
+            Interestingly, the escape velocity is independent of the
+            mass of the projectile <m>m</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Suppose that the acceleration due to gravity on the
+            surface of the planet is given by <m>-g</m>.  Show that
+            
+            <me>v_0=\sqrt{2gR}</me>
+
+            Use the fact that for the earth
+            <m>g=9.8\frac{\text{meters}}{\text{second}}</m> and
+            <m>R=6,378,100</m> meters to check the earlier claim that
+            the escape velocity from the surface of the earth is
+            approximately <m>11.2\frac{\text{km}}{\text{second}}</m>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Assuming the radius of the moon is approximately
+            <m>\frac{1}{4}</m> that of the earth and the acceleration
+            due to gravity is about <m>\frac{1}{6}</m> that of earth,
+            how would the escape velocity from the surface of the moon
+            compare with that of the earth?
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <p>
+      The above problems show that the work to launch a projectile
+      from the surface of a planet to <q>infinity</q> is given by
+      <me>\limit{B}{\infty}{ \int^B_{r=R}{-\frac{GmM}{r^2} \dx{r}}
+      }</me>.  This prompts a new name and notation.  The notation is
+      <me>\int^{\infty }_{r=R}{-\frac{GmM}{r^2} dr}</me> which is
+      called an <term>improper integral</term>.  <q>Improper</q> comes
+      from the fact that a proper definite integral should be defined
+      on a closed bounded interval.  In general, we that the improper
+      integral
+
+      <m>\int^{\infty}_{x=a}{f\left(x\right)\dx{x}}</m>
+
+      converges if
+
+      <m>\limit{B}{\infty}{\int^B_{x=a}{f\left(x\right)\dx{x}} }</m>
+
+      exists and we say that it is equal to that value.  In the above
+      problem, we have
+
+      <md>
+        <mrow>
+          \int^{\infty }_{r=R}{-\frac{GmM}{r^2}
+          \dx{r}}\amp{}=\limit{B}{\infty} { \int^B_{r=R}{-\frac{GmM}{r^2} \dx{r}} }
+        </mrow>
+        <mrow>\amp{}=\limit{B}{\infty}{\left[GmM\left(\frac{1}{B}-\frac{1}{R}\right)\right]}
+        </mrow>
+        <mrow>\amp{}=-\frac{GmM}{R}</mrow>
+      </md>
+    </p>
+
+    <p>
+      Notice that to compute this improper integral, we had to first
+      compute a proper definite integral from <m>R</m> to <m>B</m> and
+      then take the limit of this as <m>B\to \infty </m>.
+    </p>
+
+    <p>
+      The previous section looked at a definite integral that is
+      improper because it was being integrated on an infinite
+      interval.  There is another type of improper integral that can
+      occur on a finite interval.  Furthermore, they can occur in a
+      natural setting.
+    </p>
+
+    <example>
+      <p>
+        We know that the circumference of a unit circle is <m>2\pi
+        </m>.  Thus, the length of a quarter of that circle is
+        <m>\frac{\pi }{2}</m>.  Suppose we wanted to use calculus to
+        verify this.  The easiest way would be to parameterize the
+        quarter of the unit circle lying in the first quadrant by
+
+        <md>
+          <mrow>x=\cos(\theta),  \amp{}\amp{}   y=\sin(\theta) , \amp{}\amp{}
+          0\le \theta \le \frac{\pi }{2}</mrow>
+          <intertext>or</intertext>
+          <mrow>P(\theta) \ParamEqThree{x=\cos(\theta)} {y=\sin(\theta)} {0\le \theta \le \frac{\pi }{2}}</mrow>
+        </md>
+
+        Thus, the arc length would be
+
+        <md>
+<mrow>
+          \int^{\frac{\pi }{2}}_{\theta =0}\dx{s}=
+          \int^{\frac{\pi}{2}}_{\theta=0}{\sqrt{{\left(\dx{x}\right)}^2+{\left(\dx{y}\right)}^2}}\amp{}=\int^{\frac{\pi}{2}}_{\theta=0}
+          \sqrt{\left(-\sin(\theta)\right)^2+\left(\cos(\theta) \right)^2} \dx{\theta}
+</mrow>
+<mrow>
+          \amp{} =\int^{\frac{\pi }{2}}_{\theta =0}{1} \dx{\theta}
+          =\frac{\pi }{2}
+</mrow>
+        </md>
+
+
+        Suppose instead we use the equation <m>y=\sqrt{1-x^2},</m>
+        <m>  0\le x\le 1</m>.  In this case we would get the integral
+
+
+        <me>
+          \int^1_{x=0} \sqrt{\frac{1}{1-x^2}}
+          \dx{x}
+          =\eval{\inverse\sin(x)}{x}{0}=\frac{\pi }{2}
+        </me>
+
+
+        If you don<rsq/>t see the problem yet, suppose instead I
+        wanted to find the area under the curve
+        <m>y=\sqrt{\frac{1}{1-x^2}}</m> over the interval <m>[0,1].
+        </m>Here is a graph of that region.
+      </p>
+      <image source="IC/ImproperInt1.png" width="30%">
+        <shortdescription></shortdescription>
+      </image>
+
+
+
+
+      <!--  \includegraphics*[width=1.90in, height=4.85in, trim=0.25in 0.13in 6.56in 0.00in]{image49} -->
+
+
+      <p>
+        The area of that region would be computed by the same
+        <me>
+         \int^1_{x=0}\sqrt{\frac{1}{1-x^2}}
+         \dx{x}=\eval{\inverse\sin(x)}{x}{0}=\frac{\pi}{2}</me>
+
+
+        even though the region itself is unbounded.  Before you say <q>big deal, it worked</q>, consider the area of this region.
+      </p>
+      <image source="IC/ImproperInt2.png" width="30%">
+        <shortdescription></shortdescription>
+      </image>
+      <!--  \includegraphics*[width=1.90in, height=5.36in, trim=0.34in 0.25in 7.03in 0.00in]{image50} -->
+
+      <!--   -->
+      <p>
+        The area of this region would be given by
+
+
+        <me>\int^1_{x=0}{\frac{1}{1-x} \dx{x}}</me>
+      </p>
+    </example>
+
+    <exercise>
+      
+
+      <statement>
+        <p>
+          
+          Try to compute this integral.  What happens?
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      Both integrals are improper because the functions involved are
+      unbounded on the interval <m>[0,1]</m>.  If fact they are not
+      even defined at one of the endpoints of the interval.  The way
+      to handle the first integral is to write it as
+
+      <md>
+        <mrow>
+          \int^1_{x=0}{\sqrt{\frac{1}{1-x^2}} \dx{x}}\amp{}=
+          \llimit{B}{1}{\int^B_{x=0}{\sqrt{\frac{1}{1-x^2}} \dx{x}} }
+        </mrow>
+        <mrow>
+          \amp{}=\llimit{B}{1}{\ftceval{\inverse\sin(x)}{x}{0}{B}}
+        </mrow>
+        <mrow>
+          \amp{}=\llimit{B}{1}{\left(\inverse{\sin}(B)\right) }
+        </mrow>
+        <mrow>
+          \amp{}=\frac{\pi}{2}
+        </mrow>
+      </md>
+
+      The same technique can be used for the second integral
+
+      <md>
+        <mrow>\int_{x=0}^1
+        \frac{1}{1-x}\dx{x}\amp{}=\llimit{B}{1}{\int_{x=0}^B\frac{1}{1-x}\dx{x}}</mrow>
+        <mrow>\amp{}=\llimit{B}{1}{\ftceval{(-\ln(1-x))}{x}{0}{B}}</mrow>
+        <mrow>\amp{}=\llimit{B}{1}{\ln(1-B)}</mrow>
+        <mrow>\amp{}=-\infty</mrow>
+      </md>
+
+      This leads to the general idea that if a function <m>f(x)</m> is
+      unbounded at the right endpoint <m>b</m> of an interval
+      <m>[a,b]</m> then we can compute the improper
+      integral<m>\int^b_{x=a}{f\left(x\right)\dx{x}}</m> by evaluating
+
+      <me>\int_{x=a}^bf(x)\dx(x) = \llimit{B}{b}{\int_{x=a}^Bf(x)\dx(x)}</me>
+      <!-- <me>\int^b_{x=a}{f(x) \dx{x}}={\mathop{\lim}_{ \begin{array}{c} -->
+      <!-- B\to b \-->
+      <!-- B\lt b \end{array} -->
+      <!-- } \int^B_{x=0}{f(x) \dx{x}} }</me> -->
+      provided that limit exists.
+    </p>
+
+    <exercise  xml:id="PROBLEMImproperIntegral">
+      
+
+      <task xml:id="PROBLEMImproperIntegralA">
+        <statement>
+          <p>
+            Suppose <m>f(x)</m> is unbounded at the left endpoint
+            <m>a</m> of the interval <m>[a,b]</m>.  Provide a similar
+            way to compute the improper integral
+            <m>\int^b_{x=a}{f\left(x\right)\dx{x}}</m>.
+          </p>
+        </statement>
+      </task>
+      <task  xml:id="PROBLEMImproperIntegralB">
+        <statement>
+          <p>
+            Apply your technique from <xref
+            ref="PROBLEMImproperIntegralA"></xref> to compute the
+            following improper integrals.
+
+
+            <me>\int^1_{x=0}{\frac{1}{x^{0.99}}\dx{x}} \int^1_{x=0}{\frac{1}{x^{1.01}}\dx{x}}</me>
+          </p>
+        </statement>
+      </task>
+      <task xml:id="PROBLEMImproperIntegralC">
+        <statement>
+          <p>
+            Plot these two curves on the same set of axes for <m>0\lt
+            x\le 1</m>.  Staring at these graphs, are you surprised by
+            the results in part b?
+          </p>
+
+        </statement>
+      </task>
+    </exercise>
+
+    <example xml:id="EXAMPLEPainterParadox">
+      <title>Torricelli<rsq/>s Trumpet and the Painter<rsq/>s Paradox</title>
+      <idx><h>Example</h><h>Torricelli<rsq/>s Trumpet</h></idx>
+
+      <p>
+        In <xref ref="SECTIONCavalierisMethod"></xref> we observed
+        that the idea of computing areas and volumes using infinitely
+        thin slices <q>indivisibles</q> predates the invention of
+        Differential Calculus considerably.  The earliest known
+        results by this method were obtained by Archimedes (circa 250
+        BC).  This predates the first publication Differential
+        Calculus (1684 AD) by almost 2000 years! We also mentioned
+        that it was likely the rediscovery of scientific works from
+        antiquity after the fall of Constantinoble that led Galileo,
+        and his students Cavalieri and Toricelli, to begin
+        investigating the use of indivisibles. We looked at the ideas
+        of Cavalieri in <xref ref="SECTIONCavalierisMethod"></xref>
+        and we will return to Archimedes<rsq/> work in section <xref
+        provisional="Archimedes"></xref>.
+      </p>
+
+      <p>
+        1643 Evangelista Torricelli (1608<ndash/>1647) created a
+        mathematical and philosophical stir with a paper he wrote
+           in 1643 <pubtitle>De solido hyperbolico
+           acuto</pubtitle>. In this paper, he had the following
+           theorem.
+      </p>
+      <aside>
+        <title>Historical Background</title>
+        <p>
+          This is taken from <pubtitle>De solido hyperbolico
+          acuto. Evangelista Torricelli</pubtitle>. 1643. Translated
+          G. Loria and G. Vassura 1919.
+        </p>
+      </aside>
+
+      <blockquote>
+        <p>
+          <alert>Theorem:</alert>
+          An acute hyperbolic solid, infinitely long, cut by a plane
+          [perpendicular] to the axis, together with the cylinder of
+          the same base, is equal to that right cylinder of which the
+          base is the latus versum (that is, the axis) of the
+          hyperbola, and of which the altitude is equal to the radius
+          of the basis of this acute body.
+        </p>
+      </blockquote>
+
+      <p>
+        In more modern terms, Torricelli showed that if the
+        following function
+        <me>
+          y(x) = \begin{cases}
+          \frac{1}{b}\amp{} \text{ if }0\le x\le b\\
+          \frac{1}{x} \amp{} \text{ if } b\le x
+          \end{cases}
+        </me>
+        is rotated about the <m>x</m> axis, then the infinitely long
+        solid has a finite volume of <m>2\pi /b</m>.  Here is picture
+        of what has been dubbed <q>Torricelli<rsq/>s Trumpet</q>.
+      </p>
+
+
+
+      <image source="IC/ImproperIntegral3.png" width="90%">
+        <shortdescription></shortdescription>
+      </image>
+    </example>
+
+    <exercise>
+      
+
+      <idx><h>Torricelli<rsq/>s Trumpet</h><h>Volume</h></idx>
+      <task>
+        <statement>
+          <p>
+            Use an improper integral with volumes of disks to obtain
+            Torricelli<rsq/>s result.  Again, it should be noted that
+            Torricelli obtained this before the invention of calculus.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Actually, if we use cylindrical shells, this will actually
+            be closer to what Torricelli did and will not involve an
+            improper integral.  Do this.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <p>
+      This caused a philosophical debate about the nature of
+      mathematical thinking and understanding of the infinite that
+      persisted into the twentieth century.  Even more paradoxical was
+      a later result which showed that the surface area of solid is
+      infinite.  This is now called the Painter<rsq/>s Paradox because
+      we have a solid which holds a finite amount of paint but would
+      require an infinite amount of paint to paint the inside surface!
+    </p>
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+          
+          Let<rsq/>s assume that <m>b=1</m> and focus on the curved
+          part of the trumpet generated by revolving <m>y=\frac{1}{x}
+          , 1\le x\lt \infty </m> about the <m>x</m> axis.  We know
+          that the surface area of an infinitely small piece of this
+          is given by <m>2\pi y \dx{s}</m>
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Putting things in terms of <m>x</m>, show that the surface
+            area is given by the improper integral
+
+            <me>2\pi \int^{\infty }_{x=1}{\frac{1}{x}\sqrt{1+\frac{1}{x^4}} \dx{x}}</me>
+
+            Computing this will not be easy, but notice that this
+            integral is greater than <m>2\pi \int^{\infty
+            }_{x=1}{\frac{1}{x} \dx{x}}</m> (Why?) Use this fact to
+            show that the surface area is infinite.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Putting the original integral in terms of <m>y</m>, show
+            that the surface area is given by
+
+            <me>2\pi \int^1_{y=0}{\sqrt{\frac{1}{y^2}+y^2}  \dx{y}}</me>
+          </p>
+        </statement>
+      </task>
+    </exercise>
+    <p>
+      Notice that this is still an improper integral (Why?).  Again,
+      computing this will not be easy so try a trick like you did in
+      part a to show that this is infinite.
+    </p>
+  </section>
+
+  <section  xml:id="SECTIONProbs14">
+    <title>Homework #14: Power Series</title>
+    <p>
+      You may have found it surprising in the last homework that an
+      improper integral from <m>r=R</m> to <m>\infty </m> could have a
+      real-world application such as escape velocity.  Actually, there
+      is an example of an improper integral of the form
+      <m>\int^a_{x=-\infty }{f\left(x\right)dx}</m> which has an
+      application a little closer to home.
+    </p>
+
+    <exercise>
+      
+
+      <statement>
+        <p>
+          <idx><h>Integral</h><h>Improper</h></idx>
+          
+          Define what it means for the improper integral
+          <me>\int^a_{x=-\infty }{f\left(x\right)dx}</me> to
+          converge. What its value would be?
+        </p>
+      </statement>
+    </exercise>
+
+
+    <p>
+      No doubt you have heard of a bell<ndash/>shaped curve or perhaps have
+      been in a statistics course that talks about <m>z</m> values.
+      What does any of this mean and what does it have to do with
+      improper integrals?  First, the bell<ndash/>shaped curve is known as a
+      normal (or gaussian) distribution and was developed by the
+      mathematician Karl Gauss (1777 <ndash/> 1855) to look at the
+      probability that a measurement should deviate from the actual
+      mean of a population.  The fact that many measurements such as
+      height, weight, IQ, etc. seem to be normally distributed is what
+      makes this curve ubiquitous, and this is why you have probably
+      heard of it in your travels.  Specifically, a normal
+      distribution with a mean of <m>\mu </m> and a standard deviation
+      of <m>\sigma </m> has the equation
+      <m>f\left(x\right)=\frac{1}{\sigma \sqrt{2\pi
+      }}e^{-\frac{1}{2}{\left(\frac{x-\mu }{\sigma }\right)}^2}</m> as
+      its probability density function.  The fact that it is called a
+      bell<ndash/>shaped curve can be seen in the following graph.
+    </p>
+
+    <image source="IC/GaussDistrib1.png" width="60%">
+      <shortdescription></shortdescription>
+    </image>
+
+
+    <p>
+      This is called the probability density function because the
+      probability that the random variable <m>X</m> takes on a value
+      less than or equal to <m>a</m> is given by <me>\frac{1}{\sigma
+      \sqrt{2\pi }}\int^a_{x=-\infty
+      }{e^{-\frac{1}{2}{\left(\frac{x-\mu }{\sigma
+      }\right)}^2}dx}</me> which is the area of the shaded region
+      above.  It is not easy to see, but Gauss cleverly showed that
+      the area under this entire curve is exactly one, which is a
+      requirement to be a probability density function.
+    </p>
+
+    <p>
+      Of course, the values of <m>\mu </m> and <m>\sigma </m> will affect the
+      shape of the graph as seen below.
+    </p>
+
+    <image source="IC/SeveralGaussCurves.png" width="70%">
+      <shortdescription></shortdescription>
+    </image>
+    <p>
+      <!-- \includegraphics*[width=4.65in, height=2.97in]{image53} -->
+    </p>
+
+    <p>
+      Of particular importance is the red curve where the mean <m>\mu
+      =0</m> and the standard deviation<m> \sigma =1</m>.  Any random
+      variable <m>Z</m> which has a normal distribution with
+      probability density function
+      <m>f\left(z\right)=\frac{1}{\sqrt{2\pi }}e^{-\frac{z^2}{2}}</m>
+      is said to have a standard normal distribution and a result from
+      probability theory says that if the random variable <m>X</m> is
+      normally distributed with mean <m>\mu </m> and standard
+      deviation <m>\sigma </m>, then <m>Z=\frac{X-\mu }{\sigma }</m>
+      will have a standard normal distribution.  We've said a lot here
+      in the way of theory, so let's provide a concrete example.  It
+      is widely accepted that IQ (intelligence quotient) is normally
+      distributed with a mean <m>\mu =100</m> and standard deviation
+      <m>\sigma =15</m>.  It is also widely accepted that someone with
+      an IQ of 140 or above is in the genius range.  Suppose we chose
+      someone at random.  If we want to compute the probability that
+      this person's IQ is less than or equal to 140, then
+      mathematically, we want to compute
+
+      <men xml:id="EQUATIONGaussDist">Prob\left(X\le 140\right)=\frac{1}{15\sqrt{2\pi }}\int^{140}_{x=-\infty }{e^{-\frac{1}{2}{\left(\frac{x-100}{15}\right)}^2}}dx</men>
+    </p>
+
+    <p>
+      Unfortunately, none of our integration techniques will compute
+      this integral exactly.  In fact, there are no integration
+      techniques that will do this.  Let's do what any person would do
+      and see what the internet says.  If we type this into a computer
+      algebra system, we get
+
+      <me>\frac{1}{15\sqrt{2\pi }}\int^{140}_{x=-\infty }{e^{-\frac{1}{2}{\left(\frac{x-100}{15}\right)}^2}}dx\approx .99617</me>
+
+    </p>
+
+    <p>
+      This says that the probability that this random person's IQ is
+      less than or equal to 140 is approximately .99617.  Or
+      alternatively, the probability that this person's IQ is greater
+      than 140 is <m>1-.99617=.00383</m>.  Said another way, a person
+      with an IQ of 140 has a higher IQ than approximately
+      <m>99.617\%</m> of the entire human population.
+    </p>
+
+    <p>
+      We will get into approximating techniques later, but for now
+      let's talk about <m>z</m> scores and <m>z</m> tables.  To
+      compute the <m>z</m> score of the above IQ of 140, books and
+      websites will say to compute
+
+      <me>z=\frac{140-100}{15}=\frac{8}{3}</me>
+
+    </p>
+
+    <p>
+      In the old days, one would then look on a <m>z</m> table and
+      arrive at the approximation <m>.9961</m>.  Now you would input
+      this <m>z</m> score in an appropriate piece of software and
+      obtain the same result.  Why are you doing this?  The following
+      problem might shed some light
+    </p>
+
+
+    <exercise>
+      
+
+      <statement>
+        <p>
+          
+          
+          Use the the substitution <m>z=\frac{x-100}{15}</m> in <xref
+          ref="EQUATIONGaussDist">equation</xref>
+          to obtain
+          
+          <me>\frac{1}{\sqrt{2\pi }}\int^{8/3}_{z=-\infty }{e^{-\frac{1}{2}z^2}}dz</me>
+          
+          This is what the approximation <m>0.9961</m> represents in the
+          old <m>z</m> tables and in the statistical software.  Since it
+          is impossible to have a table for every possible normal
+          distribution, the older tables and newer software packages have
+          approximations for <m>\frac{1}{\sqrt{2\pi }}\int^a_{z=-\infty
+          }{e^{-\frac{1}{2}z^2}}dz</m>.  It is expected that a person uses
+          the above substitution to compute a <m>z</m> score and the table
+          or software provides the approximation for the integral of the
+        standard normal distribution.</p>
+      </statement>
+    </exercise>
+
+    <exercise xml:id="PROBLEMErf">
+      
+
+      <introduction>
+        <p>
+          
+          
+          Actually, Wolfram Alpha provides the following output
+          <me>\frac{1}{\sqrt{2\pi }}\int^{8/3}_{z=-\infty }{e^{-\frac{1}{2}z^2}}dz=\frac{1}{2}\left({\erf \left(\frac{4\sqrt{2}}{3}\right)}+1\right)\approx .99617</me>
+          where
+          <me>{\erf \left(a\right)}=\frac{2}{\sqrt{\pi }}\int^a_{t=0}{e^{-t^2}\dx{t}}</me>
+        </p>
+
+        <p>
+          The name erf is short for error function and reminds us that
+          Gauss determined this function to compute the probability of
+          errors in measurements.
+        </p>
+
+      </introduction>
+      <task xml:id="PROBLEMErfA">
+        <statement>
+          <p>
+            Use the substitution <m>z=\sqrt{2}t</m> to show that
+            <me>\frac{1}{\sqrt{2\pi }}\int^a_{z=0}{e^{-\frac{1}{2}z^2}}dz=\frac{1}{\sqrt{\pi }}\int^{a/\sqrt{2}}_{t=0}{e^{-t^2}}dt</me>
+          </p>
+        </statement>
+      </task>
+      <task xml:id="PROBLEMErfB">
+        <statement>
+          <p>
+            Use the result of <xref ref="PROBLEMErfA"></xref> and the
+            fact that the total area under the standard normal curve
+            is 1 to verify that Wolfram Alpha's equation
+      
+            <me>\frac{1}{\sqrt{2\pi }}\int^{8/3}_{z=-\infty }{e^{-\frac{1}{2}z^2}}dz=\frac{1}{2}\left({\erf \left(\frac{4\sqrt{2}}{3}\right)}+1\right)</me>
+          </p>
+        </statement>
+      </task>
+
+    </exercise>
+
+    <p>
+      Of course, the values for erf need to be approximated as well,
+      so the above still does not provide an exact answer.  This begs
+      the question, how does one approximate integrals such as the
+      above?  There are several different ways.  We will introduce the
+      notion of a power series as one way.  We will come back to
+      <m>e^{-t^2}</m>, but let's start with something easier.
+    </p>
+
+    <p>
+      Imagine what integrating would be like if every function was a
+      polynomial.  If this were the case, then we wouldn't have needed
+      to learn so many integration techniques.  For example, if we
+      wanted to compute <me>\int{\frac{x^2-1}{x-1}}\dx{x}</me> we could
+      certainly use a trigonometric substitution, but an easier
+      approach would be to rewrite this as
+
+
+      <md>
+        <mrow>
+          \int{\frac{{1-x}^2}{1-x}}\dx{x}=\int{\frac{(1-x)(1+x)}{1-x}}\dx{x}
+          \amp{}=\int{(1+x)}\dx{x}
+        </mrow>
+        <mrow>\amp{}=x+\frac{x^2}{2}+C</mrow>
+      </md>
+      which would be perfectly valid provided <m>x\neq 1</m>.  Alas,
+      not every function is a polynomial.  For example, consider
+      <m>\frac{1}{1-x}</m>.  Since 
+      <m>
+        \llimit{x}{1}{\frac{1}{1-x}}
+      </m> 
+      and no polynomial has this property, then
+      <m>f\left(x\right)=\frac{1}{1-x}</m> cannot be written as a
+      polynomial (even if we exclude certain points as we did above).
+      However mathematicians realized that there are some things we
+      can do.  First notice that
+
+      <me>\left(1-x\right)\left(1+x+x^2+\dots \right)=\left(1+x+x^2+\dots \right)-\left(x+x^2+x^3+\dots \right)=1</me>
+
+    </p>
+
+    <p>
+      As long as <m>x\neq 1</m>, we can divide by <m>1-x</m> to obtain
+      <me>\frac{1}{1-x}=1+x+x^2+\dots </me>
+      so it would seem that we can represent <m>\frac{1}{1-x}</m> as an <q>infinite polynomial.</q>  Is what we did legitimate?  We certainly cannot substitute <m>x=1</m> in as we can't divide by zero, but what about something like <m>x=0.1</m>.  This would give us
+      <me>1+0.1+{\left(0.1\right)}^2+{\left(0.1\right)}^3+\dots =\frac{1}{1-0.1}</me>
+      <me>1+0.1+0.01+0.001+\dots =\frac{1}{0.9}=\frac{1}{9/10}=\frac{10}{9}</me>
+      <me>1.111\dots =\frac{10}{9}</me>
+      <me>0.111\dots =\frac{1}{9}</me>
+      Multiplying by <m>3</m>, gives use the familiar
+      <me>0.333\dots =\frac{1}{3}</me>
+    </p>
+
+    <p>
+      Also notice that multiplying by <m>9</m> gives us <me>0.999\dots
+      =1</me> which is a little more subtle, but is nonetheless as
+      true as the decimal representation of <m>\frac{1}{3}</m> that
+      you are familiar with.  If nothing else, this says we must be a
+      bit more careful about dealing with these infinite polynomials.
+      For example, we can only stretch this representation so far.  We
+      already know that we can't substitute <m>x=1</m> into
+      <m>1+x+x^2+\dots =1/(1-x)</m>.  What about <m>x=2</m>? Could we
+      have <me>1+2+2^2+\dots =\frac{1}{1-2}?</me>
+    </p>
+
+    <p>
+      If you look at it, then this is silly as the left<ndash/>hand side
+      grows arbitrarily large and the right<ndash/>hand side is <m>-1</m>.
+      Let's be a bit more careful utilizing limits.  First notice that
+      while writing <me>\left(1-x\right)\left(1+x+x^2+\dots
+      \right)=\left(1+x+x^2+\dots \right)-\left(x+x^2+x^3+\dots
+      \right)=1</me> may be a bit questionable, we can certainly write
+      <md>
+<mrow>
+        \left(1-x\right)\amp{}\left(1+x+x^2+\dots +x^N\right)
+</mrow>
+<mrow>
+        \amp{}=\left(1+x+x^2+\dots +x^N\right)-\left(x+x^2+x^3+\dots
+        +x^{N+1}\right)=1-x^{N+1}
+</mrow>
+      </md>
+      so we have
+      <me>1+x+x^2+\dots +x^N=\frac{1-x^{N+1}}{1+x}</me>
+    </p>
+    <p>
+
+      <me>
+        1+x+x^2+\dots =\limit{N}{\infty}{\left(1+x+x^2+\dots +x^N\right)}
+           =\limit{N}{\infty}{\left( \frac{1-x^N}{1-x}\right)
+}</me>
+    </p>
+
+    <p>
+      As long as <m>\left|x\right|\lt{}1</m>, then
+      <m>\limit{N}{\infty}{ x^N}=0</m>, so that for
+      <m>-1\lt{}x\lt{}1</m>, we have
+
+      <me>
+        1+x+x^2+\dots =\limit{N}{\infty}{(1+x+x^2+\dots +x^N)}
+        =\limit{N}{\infty}{\frac{1-x^N}{1-x}}=\frac{1}{1-x}
+      </me>.
+
+      The sum <m>1+x+x^2+\dots </m> is called the geometric series
+      since the ratio two consecutive terms <m>\frac{x^{k+1}}{x^k}</m>
+      is constantly equal to <m>x</m> and these were studied by
+      mathematicians before the invention of calculus.  As such, these
+      infinite polynomials were called <term>power series</term>.
+    </p>
+
+    <p>
+      Mathematicians in the 18<m>{}^{th}</m> century were certainly
+      aware of the geometric series and such limitations, but it
+      didn't stop them from exploiting this powerful tool in applying
+      the ``new'' calculus.  For example, suppose we wanted to compute
+      <me>\int{\frac{1}{1+x^2}dx}</me> We already know that this is
+      <m>{\arctan (x)}+C</m>, but suppose we do the following
+
+
+      <md>
+        <mrow>
+          \frac{1}{1+x^2}=\frac{1}{1-\left(-x^2\right)}
+          \amp{}=1+\left(-x^2\right)+{\left(-x^2\right)}^2+{\left(-x^2\right)}^3+\dots
+        </mrow>
+        <mrow>
+          \amp{}=1-x^2+x^4-x^6+\dots
+        </mrow>
+      </md>
+    </p>
+    <p>
+      Thus, we have
+      <md>
+        <mrow>
+          >{\arctan \left(x\right)\
+          }+C=\int{\frac{1}{1+x^2}dx}\amp{}=\int{\left(1-x^2+x^4-x^6+\dots
+          \right)dx}
+        </mrow>
+        <mrow>
+          \amp{}=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\dots
+        </mrow>
+      </md>
+      Setting <m>x=0</m>, we get
+
+      <md>
+        <mrow>
+          {\arctan \left(0\right)\
+          }+C\amp{}=0-\frac{0^3}{3}+\frac{0^5}{5}-\frac{0^6}{6}+\dots =0
+        </mrow>
+        <mrow>      0+C\amp{}=0</mrow>
+        <mrow>      C\amp{}=0 </mrow>
+      </md>
+    </p>
+
+    <p>
+      Thus, we have a power series representation for the function
+      <m>{\arctan (x)}</m>.
+
+      <me>{\arctan (x)\
+      }=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\dots </me>
+
+      If we substitute <m>x=1</m> into here (which is dubious, since
+      we couldn't substitute it into the original
+      <m>\frac{1}{1-x}</m>, we get
+
+      <me>\frac{\pi }{4}={\arctan \left(1\right)}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\frac{1}{9}-\dots </me>
+
+      which provides a way to approximate <m>\pi </m> to whatever
+      degree of accuracy we wish.  Again, this approach to calculus is
+      full of subtleties and dangers, but it did not stop
+      mathematicians from trying to represent non<ndash/>polynomial functions
+      as power series.
+    </p>
+
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+
+          Mimic the above techniques to find a power series
+        representation for the following functions.</p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            <m>\frac{1}{{\left(1-x\right)}^2}</m>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            <m>{\ln (1-x)}</m>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            <m>\frac{1}{5+x}</m>
+          </p>
+        </statement>
+      </task>
+
+
+    </exercise>
+
+    <p>
+      Interestingly, we can get power series representation for the
+      natural logarithm from the geometric series, but getting one for the
+      exponential function is a bit more problematic.  To do this, we will
+      go back to basic principles.  Recall from Calculus I that the
+      natural exponential function <m>y=e^x</m> came from the need to
+      solve the following initial value problem
+
+
+      <md>
+        <mrow>
+          \frac{dy}{dx}=y\amp{}\amp{} y\left(0\right)=1
+        </mrow>
+      </md>
+    </p>
+
+    <p>
+      This is the unique solution to that IVP.  Suppose we tried to write that solution as a power series, namely
+      <me>y=a_0+a_1x+a_2x^2+a_3x^3+\dots </me>
+    </p>
+
+    <p>
+      where <m>a_0,a_1,a_2,a_3,\dots </m> are as yet to be determined coefficients.  Differentiating, we get
+      <me>dy=1a_1dx+2a_2xdx+3a_3x^2dx+\dots </me>
+      <me>\frac{dy}{dx}={1a}_1+2a_2x+3a_3x^2+\dots </me>
+      Substituting this into <m>\frac{dy}{dx}=y</m>, we have
+      <me>{1a}_1+2a_2x+3a_3x^2+\dots =a_0+a_1x+a_2x^2+a_3x^3+\dots </me>
+      Since these must be equal for all <m>x</m>, then the coefficients must be equal.  This leads to
+      <me>1a_1=a_0</me>
+      <me>2a_2=a_1</me>
+      <me>3a_3=a_2</me>
+      <me>\vdots </me>
+      <me>na_n=a_{n-1}</me>
+      <me>\vdots </me>
+    </p>
+
+    <p>
+      Rewriting this pattern, we get
+
+      <me>a_1=\frac{1}{1}a_0</me>
+      <me>a_2=\frac{1}{2}a_1=\frac{1}{2\cdot 1}a_0</me>
+      <me>a_3=\frac{1}{3}a_2=\frac{1}{3}\left(\frac{1}{2\cdot 1}a_0\right)=\frac{1}{3\cdot 2\cdot 1}a_0</me>
+      <me>\vdots </me>
+      <me>a_n=\frac{1}{n}a_{n-1}=\dots =\frac{1}{n\left(n-1\right)\left(n-2\right)\cdots 2\cdot 1}a_0</me>
+      <me>\vdots </me>
+    </p>
+
+    <p>
+      If we adopt the notation <m>n!</m> (read <m>n</m> factorial) to
+      be <m>n!=n\left(n-1\right)\left(n-2\right)\cdots 2\cdot
+      1,</m>then all this says that the power series
+      
+      <me>y=a_0+\frac{1}{1!}a_0x+\frac{1}{2!}a_0x^2+\frac{1}{3!}a_0x^3+\frac{1}{4!}a_0x^4+\dots </me>
+      <me>=a_0\left(1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots \right)</me>
+      satisfies <m>\frac{dy}{dx}=y</m>.  If we apply our initial condition <m>y\left(0\right)=1</m>, we get
+      <me>1=y\left(0\right)=a_0\left(1+0+0+0+\dots \right)=a_0</me>
+    </p>
+
+    <p>
+      Thus
+
+      <me>y=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots </me>
+
+      satisfies the IVP <m>\frac{dy}{dx}=y\
+      y\left(0\right)=1</m>.  But we already knew that the unique
+      solution is <m>y=e^x</m> so we have the power series for
+      <m>e^x</m>, namely
+      
+      <me>e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots</me>
+    </p>
+
+    <p>
+      To test this, let's substitute in <m>x=1</m>.  We get
+      <me>e=1+\frac{1}{1!}+\frac{1}{2!}+\frac{1}{3!}+\frac{1}{4!}+\dots </me>
+      We can't add up infinitely many terms like this, but let's add the terms
+
+      <me>1+\frac{1}{1!}+\frac{1}{2!}+\frac{1}{3!}+\frac{1}{4!}+\frac{1}{5!}+\frac{1}{6!}+\frac{1}{7!}+\frac{1}{8!}+\frac{1}{9!}+\frac{1}{10!}</me>
+    </p>
+
+    <p>
+      to see if we get a reasonable approximation for <m>e</m>.
+
+      <md>
+        <mrow>
+          e\amp{}\approx 2.7182818011463845
+        </mrow>
+        <mrow>\amp{}=        1+\frac{1}{1!}+\frac{1}{2!}+\frac{1}{3!}+\frac{1}{4!}+\frac{1}{5!}+\frac{1}{6!}+\frac{1}{7!}+\frac{1}{8!}+\frac{1}{9!}+\frac{1}{10!}
+        </mrow>
+      </md>
+      
+      Comparing this to the approximation for <m>e</m> given on a
+      calculator <m>2.71828182846</m>, we see this is accurate to 7
+      decimal places.  Adding more terms would get us even more
+      accuracy.  In fact, for any real number <m>x</m>, we have
+
+      <me>\limit{N}{\infty}{ \left(1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots +\frac{1}{N!}x^N\right)}=e^x</me>
+
+      which is different than the limitation <m>-1\lt{}x\lt{}1</m> we
+      had for the geometric series.  The entire study of power series
+      is more subtle than we've done so far, but for now, let's go
+      with the fact that we can represent
+      <me>e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots
+      </me> for any real number <m>x</m>.  Let's apply this to our
+      error function <me>{\erf \left(a\right)}=\frac{2}{\sqrt{\pi
+      }}\int^a_{t=0}{e^{-t^2}\dx{t}}</me>
+    </p>
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Use the power series
+            
+            <me>e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots </me>
+
+            to obtain a power series for <m>e^{-t^2}</m> and use this to show
+
+            <md>
+              <mrow>
+                {\erf \left(a\right)}\amp{}=\frac{2}{\sqrt{\pi}}\int^a_{t=0}{e^{-t^2}\dx{t}}
+              </mrow>
+              <mrow>
+                \amp{}=\frac{2}{\sqrt{\pi}}\left(a-\frac{1}{1!\cdot3}a^3
+                + \frac{1}{2!\cdot 5}a^5 - \frac{1}{3!\cdot7}a^7 +
+                \frac{1}{4!\cdot 9}a^9-\dots \right)
+              </mrow>
+            </md>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Add the first ten terms of the series you obtained in part
+            a with <m>a=1</m> to obtain an approximation for <m>{\erf
+            \left(1\right)}</m>.  How does your calculation compare
+            to the approximate answer given by Wolfram Alpha which is
+            <m>.8427007929</m>
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <p>
+      As you can see, power series coupled with the new calculus
+      became (and still is) a powerful tool.  As people utilized it
+      more, issues about legitimacy came into play, but for now and in
+      the next homework, we won't worry about the nuances and just see
+      what it can get us.
+    </p>
+  </section>
+
+  <section  xml:id="SECTIONProbs15">
+    <title>Homework #15: More on Power Series</title>
+
+
+    <p>
+      In HW # 14, we introduced power series as a way to represent
+      functions and use them to approximate various integrals.  Alas,
+      there are some functions for which we can<rsq/>t do that.  For
+      example, could we write <me>\frac{1}{x}=a_0+a_1x+a_2x^2+\dots
+      </me> for the appropriate choice of coefficients <m>a_0,
+      a_1,a_2,\dots </m>?
+    </p>
+
+    <p>
+      A quick look says no, for if we substituted in <m>x=0</m>, we
+      would get <m>\frac{1}{0}=a_0</m> which doesn<rsq/>t work.  However,
+      all is not lost as we can do the following.
+
+
+      <md>
+        <mrow>
+          \frac{1}{x}\amp{}=\frac{1}{1+\left(x-1\right)}
+        </mrow>
+        <mrow>
+          \amp{}=\frac{1}{1-\left(-\left(x-1\right)\right)}
+        </mrow>
+        <mrow>\amp{}=1+\left(-1\left(x-1\right)\right)+{\left(-\left(x-1\right)\right)}^2+{\left(-\left(x-1\right)\right)}^3+\dots</mrow>
+        <mrow>\amp{}=1-\left(x-1\right)+{\left(x-1\right)}^2-{\left(x-1\right)}^3+\dots</mrow>
+      </md>
+
+      which is valid for <m>-1\lt x-1\lt 1</m> or <m>0\lt x\lt
+      2</m>.  This is called the power series expansion of
+      <m>\frac{1}{x}</m> expanded about 1.
+    </p>
+
+
+    <exercise xml:id="PROBLEMPS1">
+      
+
+      <statement>
+        <p>
+          
+
+          For each of the following functions, find the power series expansion
+
+          <me>f\left(x\right)=a_0+a_1\left(x-a\right)+a_2{\left(x-a\right)}^2+a_3{\left(x-a\right)}^3+\dots </me>
+
+          for the indicated value of <m>a</m> by manipulating a known series.
+          [Make sure you write out enough terms so there is a discernible pattern.]
+          <ol marker="(i)">
+            <li>
+              <m>f\left(x\right)={\ln (x)}, a=1</m>
+            </li>
+            <li> <m>f\left(x\right)=e^x ,  a=5</m>
+            </li>
+            <li>
+              <m>f\left(x\right)=1+x+x^2 ,  a=-2</m>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+
+    <p>
+      As you can see, we can represent a lot of functions by power
+      series if we are <q>clever enough</q> to see how to manipulate
+      existing series.  But what if we are not clever enough on a
+      particular day.  Is there a systematic way to construct the
+      power series for a given function?  As mathematicians in the
+      18<m> ^{th}</m> century saw how power series could be powerful
+      tool for the then new calculus, they sought such a systematic
+      way.  A number of them found such a way.  They were all
+      basically the same, and finally a mathematician named Brook
+      Taylor (1685-1731) wrote down this systematic method in a book
+      in 1715.  Taylor wrote his result utilizing Newton<rsq/>s dot
+      notation (somewhat) and it is not easy to read.  Even using
+      Leibniz<rsq/> differential notation becomes cumbersome when doing
+      this.  As such we will state Taylor<rsq/>s result using the prime
+      notation
+      <m>\left(y^\prime\left(x\right)=\frac{dy}{\dx{x}}\right)</m>
+      developed by Joseph Louis Lagrange (1736-1813) in 1797.  In
+      fact, Lagrange developed this notation specifically with power
+      series in mind.  Lagrange<rsq/>s idea was to define functions by
+      power series in an attempt to find a more rigorous foundation
+      for calculus than infinitely small differentials.  Here is
+      Taylor<rsq/>s idea with Lagrange<rsq/>s notation.
+    </p>
+
+    <p>
+      Suppose we could write a function <m>f(x)</m> as a power
+      series expanded about <m>a</m>.  That is suppose
+
+      <me>f\left(x\right)=a_0+a_1\left(x-a\right)+a_2{\left(x-a\right)}^2+a_3{\left(x-a\right)}^3+\dots </me>
+
+      The goal is to find out what the coefficients <m>a_0, a_1,
+      a_2, a_3, \dots  </m>are in a systematic way.  First notice
+      that
+
+
+      <md>
+        <mrow>
+          f\left(a\right)\amp{}=a_0+a_1\left(a-a\right)+a_2{\left(a-a\right)}^2+a_3{\left(a-a\right)}^3+\dots
+        </mrow>
+        <mrow>        \amp{}=a_0+0+0+0+\dots</mrow>
+        <mrow>\amp{} =a_0</mrow>
+      </md>
+
+      so <m>a_0=f(a)</m>.  Computing the derivative, we have
+
+      <me>f^\prime\left(x\right)=1a_1+2a_2\left(x-a\right)+3a_3{\left(x-a\right)}^2+4a_4{\left(x-a\right)}^3+\dots </me>
+
+      Substituting <m>x=a</m> again, we get
+
+
+      <md>
+        <mrow>
+          f^\prime\left(a\right)\amp{}=1a_1+2a_2\left(a-a\right)+3a_3{\left(a-a\right)}^2+4a_4{\left(a-a\right)}^3+\dots
+        </mrow>
+        <mrow>\amp{} =1a_1+0+0+\dots</mrow>
+        <mrow>\amp{} =1a_1</mrow>
+      </md>
+
+      so <m>a_1=\frac{f^\prime\left(a\right)}{1}</m>.  Computing the next
+      derivative and then substituting <m>x=a</m>, we have
+
+      <me>
+      f^{\prime\prime}\left(x\right)=2\cdot 1a_2+3\cdot 2a^3\left(x-a\right)+4\cdot 3a_4{\left(x-a\right)}^2+5\cdot 4a_5{\left(x-a\right)}^3+\dots </me>
+
+      Substituting <m>x=a</m> again, we get
+
+
+      <md>
+        <mrow>
+          f^{\prime\prime}\left(a\right)\amp{}=2\cdot 1a_2+3\cdot 2a^3\left(a-a\right)+4\cdot 3a_4{\left(a-a\right)}^2+5\cdot 4a_5{\left(a-a\right)}^3+\dots
+        </mrow>
+        <mrow>\amp{}=2\cdot 1a_2+0+0+0+\dots</mrow>
+        <mrow>\amp{} =2\cdot 1a_2</mrow>
+      </md>
+      So <m>a_2=\frac{f^{\prime\prime}\left(a\right)}{2\cdot 1}</m>.
+    </p>
+
+    <exercise>
+      
+
+      <statement>
+        <p>
+          
+
+          Continue this process to show
+          <me>a_3=\frac{f^{\prime\prime\prime}\left(a\right)}{3\cdot 2\cdot 1}       \
+          a_4=\frac{f^{\prime\prime\prime\prime}\left(a\right)}{4\cdot 3\cdot 2\cdot 1}</me>
+        </p>
+      </statement>
+    </exercise>
+
+
+
+    <p>
+      You will notice that we were careful to not multiply things
+      out and were very careful about putting in 1<rsq/>s etc.  This was
+      not only because of laziness, but it was also to see the
+      pattern developing.  The fact that <m>4\cdot 3\cdot 2\cdot
+      1=24 </m>is immaterial and in fact would hide the pattern,
+      which goes against our goal of finding a systematic method.
+      Following this pattern, we have that if <m>f(x)</m> is going
+      to be represented as a power series expanded about <m>a</m>,
+      then it must be
+
+      <md>
+<mrow>
+        f\left(x\right)=f\left(a\right)+\amp{}\frac{f\prime\left(a\right)}{1}\left(x-a\right)+\frac{f^{\prime\prime}\left(a\right)}{2\cdot
+        1}{\left(x-a\right)}^2\\
+</mrow>
+<mrow>
+        \amp{}+\frac{f^{\prime\prime\prime}\left(a\right)}{3\cdot
+        2\cdot
+        1}{\left(x-a\right)}^3+\frac{f^{\prime\prime\prime\prime}\left(a\right)}{4\cdot
+        3\cdot 2\cdot 1}{\left(x-a\right)}^4+\dots
+</mrow>
+      </md>
+
+      This is called the Taylor series expansion of <m>f(x)</m>
+      expanded about <m>a</m>.  In the particular case when
+      <m>a=0</m>, we have
+
+      <me>f\left(x\right)=f\left(0\right)+\frac{f^\prime\left(0\right)}{1}x+\frac{f^{\prime\prime}\left(0\right)}{2\cdot
+      1} x^2+\frac{f^{\prime\prime\prime}\left(0\right)}{3\cdot 2\cdot 1}
+      x^3+\frac{f^{\prime\prime\prime\prime}\left(0\right)}{4\cdot 3\cdot 2\cdot 1} x^4+\dots  </me>
+    </p>
+
+    <p>
+      This specific Taylor series expanded about <m>a=0</m> is often
+      called the Maclaurin series of <m>f(x)</m> in honor of the
+      mathematician Colin Maclaurin (1698-1746).  Both Taylor and
+      Maclaurin were writing systematic expositions of Newton<rsq/>s
+      version of the calculus when they formulated these series
+      expansions.  Again, the notation is Lagrange<rsq/>s and comes
+      later.  Before we go any further, let<rsq/>s introduce some
+      notation to make writing this a little less tedious.  For
+      example, if we follow the pattern in Taylor<rsq/>s formula, we
+      would have the coefficient of the 100<m> ^{th}</m> term look
+      like this.
+
+      <me>a_{100}=\frac{f^{\prime\prime\prime\prime\prime\prime\dots \prime}\left(a\right)}{100\cdot 99\cdot 98\cdot \dots \cdot 2\cdot 1}</me>
+
+      where we have 100 slashes (primes) in the exponent.  We need
+      something a little more compact.  With this in mind, we denote
+      <m>100\cdot 99\cdot 98\cdot \dots \cdot 2\cdot 1</m> by
+      <m>100!</m>.  This is read <q>one hundred factorial.</q>  In
+      general, for a positive integer <m>n</m>, <m>n!=n\cdot
+      \left(n-1\right)\cdot \left(n-2\right)\cdot \dots \cdot 2\cdot
+      1</m>.  Thus, we have
+
+      <me>1!=1,    2!=2\cdot 1=2,    3!=3\cdot 2\cdot 1=6,4!=4\cdot 3!=24,\dots </me>
+
+      but again, I want to emphasize that the pattern is actually
+      more important at this point than the product.  With this in
+      mind, Taylor<rsq/>s Formula looks like this.
+
+      <mdn>
+<mrow>
+        f\left(x\right)=f\left(a\right)+\frac{f^\prime\left(a\right)}{1!}\left(x-a\right)+\amp{}\frac{f^{\prime\prime}\left(a\right)}{2!}{\left(x-a\right)}^2
+</mrow>
+<mrow xml:id="EQUATIONTaylorsFormulaLF">
+        \amp{}+\frac{f^{\prime\prime\prime}\left(a\right)}{3!}{\left(x-a\right)}^3+\dots
+</mrow>
+      </mdn>
+</p>
+
+    <p>
+      This takes care of the denominators, but we still need to streamline
+      something like <m>f^{\prime\prime\prime\prime\prime\prime\prime\prime\prime\prime\prime\prime\prime}\left(a\right).</m>  The notation
+      for the <m>n^{th}</m> derivative is  <m>f^{\left(n\right)}(a)</m>.
+      For this one you need to be careful.
+      <m>{\boldsymbol{f}}^{\left(\boldsymbol{2}\right)}\left(\boldsymbol{a}\right)\boldsymbol{\neq
+      }{\boldsymbol{f}}^{\boldsymbol{\
+      }\boldsymbol{2}}\left(\boldsymbol{a}\right).</m>  The first one is
+      the second derivative.
+
+      <me>f^{\left(2\right)}\left(a\right)=f^{\prime\prime}(a)</me>
+      The second one is the function squared.
+      <me>f^2\left(a\right)={\left(f\left(a\right)\right)}^2</me>
+    </p>
+
+    <p>
+      With these notations, Taylor<rsq/>s formula looks like this.
+
+      <md>
+<mrow>
+        f\left(x\right)=f\left(a\right)+\frac{f^{\left(1\right)}\left(a\right)}{1!}\left(x-a\right)+\amp{}\frac{f^{\left(2\right)}\left(a\right)}{2!}{\left(x-a\right)}^2
+</mrow>
+<mrow>
+        \amp{}+\frac{f^{\left(3\right)}\left(a\right)}{3!}{\left(x-a\right)}^3+\frac{f^{\left(4\right)}\left(a\right)}{4!}{\left(x-a\right)}^4+\dots
+</mrow>
+      </md>
+
+      so the hundredth term in this series would look like this.
+
+      <me>\frac{f^{\left(100\right)}\left(a\right)}{100!}{\left(x-a\right)}^{100}</me>
+    </p>
+
+    <p>
+      Let<rsq/>s test this systematic approach on something we already know.
+      The geometric series <me>\frac{1}{1-x}=1+x+x^2+x^3+\dots </me> is
+      valid for <m>-1\lt x \lt 1</m>.  Suppose we use this Taylor
+      <q>machine</q> to generate the power series of
+      <m>f\left(x\right)=\frac{1}{1-x}</m> expanded about <m>a=0</m>.  We
+      will do this systematically.
+    </p>
+
+    <tabular>
+      <row>
+        <cell halign="right"><m>f\left(x\right)={\left(1-x\right)}^{-1}</m></cell>
+        <cell><m>f(0)=1</m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>f^\prime\left(x\right)=-1{\left(1-x\right)}^{-2}\left(-1\right)=1{\left(1-x\right)}^{-2}</m></cell>
+        <cell><m>f^\prime\left(0\right)=1!</m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>f^{\prime\prime}\left(x\right)=1\left(-2\right){\left(1-x\right)}^{-3}\left(-1\right)=2\cdot 1{\left(1-x\right)}^{-3}</m></cell>
+        <cell><m>f^{\prime\prime}\left(0\right)=2!</m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>f^{\prime\prime\prime}\left(x\right)=3\cdot 2\cdot 1{\left(1-x\right)}^{-4}</m></cell>
+        <cell><m>f^{\prime\prime\prime}\left(0\right)=3!</m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>\vdots </m></cell>
+        <cell><m>\vdots </m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>f^{\left(n\right)}\left(x\right)=n!{\left(1-x\right)}^{-\left(n+1\right)}</m></cell>
+        <cell><m>f^{\left(n\right)}\left(0\right)=n!</m></cell>
+      </row>
+      <row>
+        <cell halign="right"><m>\vdots </m></cell>
+        <cell><m>\vdots </m></cell>
+      </row>
+    </tabular>
+
+    <p>
+      Applying <xref ref="EQUATIONTaylorsFormulaLF">Taylor<rsq/>s Formula</xref>
+
+      <!-- <me>f\left(x\right)=f\left(a\right)+\frac{f^\prime\left(a\right)}{1!}\left(x-a\right)+\frac{f^{\prime\prime}\left(a\right)}{2!}{\left(x-a\right)}^2+\frac{f^{\prime\prime\prime}\left(a\right)}{3!}{\left(x-a\right)}^3+\dots -->
+      <!-- +\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n+\dots </me> -->
+
+      to this, we have
+
+      <me>\frac{1}{1-x}=1+\frac{1!}{1!}\left(x-0\right)+\frac{2!}{2!}{\left(x-0\right)}^2+\frac{3!}{3!}{\left(x-0\right)}^3+\dots +\frac{n!}{n!}{\left(x-0\right)}^n+\dots </me>
+
+      <me>=1+x+x^2+x^3+\dots +x^n+\dots </me>
+
+      which is the geometric series we had before.  Using Taylor<rsq/>s formula
+      is more labor intensive, but it is systematic.  My own preference is
+      to try to obtain a power series in some other <q>clever</q> fashion,
+      and if I<rsq/>m not clever enough, then rely on the Taylor formula as a
+      back up.
+    </p>
+
+<problem>
+  <idx><h>Drills</h></idx>
+  <p>
+    <idx><h>Drills</h></idx>
+
+    Verify your answers in <xref ref="PROBLEMPS1"></xref> by applying
+    Taylor<rsq/>s formula to each of the functions in that problem to
+    verify that you obtain the same series.
+  </p>
+</problem>
+
+    <!-- <exercise> -->
+
+    <!--   <!-\- <introduction> -\-> -->
+    <!--     <p> -->
+    <!--       -->
+
+    <!-- Verify your answers in <xref ref="PROBLEMPS1"></xref> by applying -->
+    <!-- Taylor<rsq/>s formula to obtain each series. -->
+    <!--     </p> -->
+    <!-- </introduction> -->
+    <!-- <task> -->
+    <!--   <statement> -->
+    <!--     <p> -->
+    <!--       <m>f\left(x\right)={\ln (x)},a=1</m> -->
+    <!--     </p> -->
+    <!--   </statement> -->
+    <!-- </task> -->
+    <!-- <task> -->
+    <!--   <statement> -->
+    <!--     <p> -->
+    <!--       <m>f\left(x\right)=e^x,a=5</m> -->
+    <!--     </p> -->
+    <!--   </statement> -->
+    <!-- </task> -->
+    <!-- <task> -->
+    <!--   <statement> -->
+    <!--     <p> -->
+    <!--       <m>f\left(x\right)=1+x+x^2,a=-2</m> -->
+    <!--     </p> -->
+    <!--   </statement> -->
+    <!-- </task> -->
+
+    <!-- </exercise> -->
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Use Taylor<rsq/>s formula to derive the following power series
+            <me>{\sin \left(x\right)\
+            }=x-\frac{1}{3!}x^3+\frac{1}{5!}x^5-\frac{1}{7!}x^7+\frac{1}{9!}x^9-\dots
+            </me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            We could use Taylor<rsq/>s formula to obtain a power series for <m>{\cos (x)}</m>, but instead, differentiate the series you obtained in part a to get the series
+            <me>{\cos
+            \left(x\right)=1-\frac{1}{2!}x^2+\frac{1}{4!}x^4-\frac{1}{6!}x^6+\frac{1}{8!}x^8-\dots
+            }</me>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            You might have noticed the similarity between the power series for sine and cosine and the series
+            <me>e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\frac{1}{4!}x^4+\dots </me>
+            This was also noticed by Leonard Euler (1707<ndash/>1783).  He substituted <m>x=i\theta </m> into the series for <m>e^x</m>, where <m>i=\sqrt{-1}</m>.  Do the same to derive the important formula
+            <me>e^{i\theta }={\cos \left(\theta \right)}+i{\sin \left(\theta \right)}</me>
+            [Note:  This formula is important in many fields such as electrical engineering, quantum physics, and mechanics and is the basis for all of complex analysis.]
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <p>
+      At this point, we should introduce some more notation which makes
+      things a bit more compact and admittedly more precise.  People will
+      often write <xref ref="EQUATIONTaylorsFormulaLF">Taylor<rsq/>s Formula</xref>
+
+      <!--   <me>f\left(x\right)=f\left(a\right)+\frac{f^\prime\left(a\right)}{1!}\left(x-a\right)+\frac{f^{\prime\prime}\left(a\right)}{2!}{\left(x-a\right)}^2+\frac{f^{\prime\prime\prime}\left(a\right)}{3!}{\left(x-a\right)}^3+\dots -->
+      <!-- +\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n+\dots </me> -->
+
+      as
+
+      <men xml:id="EQUATIONTaylorsFormulaSF">
+        f\left(x\right)=f(a)+\sum^{\infty
+        }_{n=1}{\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n}.
+      </men>
+    </p>
+
+    <p> The upper<ndash/>case Greek letter sigma <m>\left(\Sigma\right)</m>
+    signifies a sum, and this is read as <q>the sum from <m>n=1</m> to
+    <m>\infty </m> of
+    <m>\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n</m>.</q>
+    Again, this is just a notation.  More specifically, we could write
+
+    <me>1+x+x^2+x^3+\dots =\sum^{\infty }_{n=0}{x^n}</me>
+
+    Notice that we started our summation at <m>n=0</m> instead of
+    <m>n=1</m>, and in fact, people adopted the notations
+    <m>f^{\left(0\right)}\left(a\right)=f(a)</m> and <m>0!=1</m> so that
+    Taylor<rsq/>s formula could be written as
+
+    <me>f\left(x\right)=f\left(a\right)+\sum^{\infty }_{n=1}{\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n}=\sum^{\infty }_{n=0}{\frac{f^{\left(n\right)}\left(a\right)}{n!}{\left(x-a\right)}^n}</me>
+    </p>
+
+    <p>
+      This summation notation has an advantage that it leaves no doubt as
+      to what the pattern is, but many people find it sophisticated.  To
+      get you more comfortable, here is a problem to give you practice
+      going back and forth between the notations.
+    </p>
+
+    <exercise>
+      
+
+      <introduction>
+        <p>
+          
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Write the following summations in the form
+            
+            <me>a_0+a_1(x-a)+a_2({x-a)}^2+a_3{\left(x-a\right)}^3+\dots. </me>
+
+            [Make
+            sure you put in enough terms to establish a pattern.]
+            <ol cols="2" marker="(i)">
+              <li>
+                <m>\sum^{\infty }_{n=0}{n{\left(x-a\right)}^n}</m>
+              </li>
+              <li>
+                <m>\sum^{\infty }_{n=0}{\frac{{\left(-1\right)}^n}{\left(2n+1\right)!}x^{2n+1}}</m>
+              </li>
+              <li>
+                <m>\sum^{\infty }_{k=0}{\frac{{\left(-1\right)}^k}{\left(2k\right)!}x^{2k}}</m>
+              </li>
+            </ol>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Write the following using summation notation.
+            <ol cols="2" marker="(i)">
+              <li>  <m>1-x+x^2-x^3+x^4-\dots </m></li>
+              <li>  <m>1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\dots </m></li>
+              <li><m>x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\dots </m></li>
+              <li><m>x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\dots </m></li>
+            </ol>
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+
+    <p>
+      We have talked about representing functions by power series, but the
+      theory of power series goes much deeper than that.  For example, the
+      geometric series only works for <m>-1\lt x\lt 1</m>, and the series
+      for <m>{\ln (1+x)}</m> obtained by integrating the
+      alternating geometric series works for <m>-1\lt x\le 1</m>.  By
+      contrast, the series for <m>{\sin (x)},{\cos (x)\
+      },</m>and <m>e^x</m> work for all real numbers <m>x</m>.   In
+      general, a power series
+
+      <me>a_0+a_1\left(x-a\right)+a_2{\left(x-a\right)}^2+a_3{\left(x-a\right)}^3+\dots </me>
+
+      will either converge for all real numbers <m>x</m>, or there will be
+      a non-negative number <m>R</m> such that it will converge for
+      <m>x</m> with <m>-R\lt x-a\lt R</m> and diverge for<m>x</m> with
+      <m>x-a\lt-R</m> or <m>x-a>R</m>.  This <m>R</m> is called the radius
+      of convergence of the power series.  What happens at <m>x-a=\pm
+      R</m> is an even harder question.  We ran out of time to do this,
+      but you can read about it in Mendelson, Chapters 42 -- 46.
+    </p>
+
+    <p>
+      While we are at it, I mentioned in HW # 14 (and in class) that
+      there is another way to approximate a definite integral using finite
+      sums rather than power series.  Instead of dividing the interval
+      into infinitely small pieces <m>\dx{x}</m> or <m>\dx{y}</m> and integrating
+      quantities together, we could divide the interval into a finite
+      number of pieces and create a finite sum.  This could be used to
+      approximate the integral itself and, in theory, if the lengths
+      <m>\Delta x</m> are made smaller (meaning more terms to sum
+      together) then the approximation would be more accurate.  In fact,
+      in a rigorous formulation of integrals, we could take the limit of
+      these finite sums and it should converge to what we call the
+      definite integral.
+    </p>
+
+    <p>
+      For example, suppose we wanted to approximate
+
+      <me>\int^1_{x=0}{e^{-x^2}}\dx{x}</me>
+
+      This would be the area under the curve <m>y=e^{-x^2}</m> from
+      <m>x=0</m> to <m>x=1</m>.  We could divide the interval <m>[0,1]</m>
+      into a finite number of equal pieces, say 10.  The length of each
+      subinterval would be <m>\Delta x=\frac{1}{10}</m>. We could
+      then choose a point <m>x^*</m> in each subinterval and create the
+      finite sum
+
+      <me>e^{-{\left(x^*_1\right)}^2}\Delta
+      x+e^{-{\left(x^*_2\right)}^2}\Delta x+\dots
+      +e^{{-\left(x^*_{10}\right)}^2}\Delta
+      x=\sum^{10}_{n=1}{e^{{-\left(x^*_n\right)}^2}\Delta x}</me>
+    </p>
+
+    <p>
+      It is hard to digest what is going on without a picture so here is
+      the situation.
+    </p>
+<figure  xml:id="FIGUREMidPointRule">
+<caption></caption>
+    <image source="IC/RiemannSum1.png" width="60%">
+      <shortdescription></shortdescription>
+    </image>
+</figure>
+
+
+    <p>
+      As you can see, the sum
+
+      <md>
+        <mrow>e^{{-\left(x^*_1\right)}^2}\Delta
+        x+e^{{-\left(x^*_2\right)}^2}\Delta x+\dots\amp{}
+        +e^{{-\left(x^*_{10}\right)}^2}\Delta x</mrow>
+        <mrow>\amp{}=e^{{-\left(x^*_1\right)}^2}.1+e^{{-\left(x^*_2\right)}^2}.1+\dots
+        +e^{{-\left(x^*_{10}\right)}^2}.1</mrow>
+        <mrow>\amp{}=.1\sum^{10}_{n=1}{e^{{-\left(x^*_n\right)}^2}}</mrow>
+      </md>
+
+      represents the (finite) sum of the areas of boxes and we can use
+      this to approximate the area under the curve given by
+      <m>\int^1_{x=0}{e^{-x^2}}\dx{x}</m>.  We are free to choose <m>x^*_n</m>
+      to be any value inside each subinterval.  For example, we can choose
+      the midpoints in each interval as in <xref
+      ref="DRILLMidPointRule1"></xref> below.
+
+      <!-- <m>x^*_1=0.05</m>, <m>x^*_2=1.05</m>, <m>x^*_3=2.05</m>, <m>x^*_4=3.05</m>, <m>x^*_5=4.05</m>, <m>x^*_6= -->
+      <!-- 5.05</m>, <m>x^*_7=6.05</m>, <m>x^*_8=7.05</m>, <m>x^*_9=8.05</m>, <m>x^*_{10}=9.05)</m>. -->
+      This finite sum can be
+      calculated on a computer.  Furthermore, if we have enough computing
+      power, we could divide the interval <m>[0,1]</m> into as many
+      subintervals as we wish and they don<rsq/>t even need to be the same
+      size.
+    </p>
+
+<problem  xml:id="DRILLMidPointRule1">
+  <idx><h>Drills</h></idx>
+  <p>
+    Approximate the value of
+    <me>\int_0^1e^{-x^2}\dx{x}</me>
+    by summing the areas  of the rectangles shown in
+    <xref ref="FIGUREMidPointRule"></xref> where the height of each
+    rectangle is the  function value at the midpoint of each interval:
+
+    <md>
+      <mrow>x^*_1=0.05 \amp{}\amp{} x^*_2=1.05 \amp{}\amp{}
+      x^*_3=2.05\amp{}\amp{}x^*_4=3.05 \amp{}\amp{}x^*_5=4.05</mrow>
+      <mrow>x^*_6=
+      5.05\amp{}\amp{}x^*_7=6.05\amp{}\amp{}x^*_8=7.05\amp{}\amp{}x^*_9=8.05\amp{}\amp{}x^*_{10}=9.05.</mrow>
+    </md>
+
+  </p>
+</problem>
+
+    <!-- <p> -->
+    <!--   \textbf{Problem F.  }Mendelson, p. 217, Problem # 38 -->
+    <!-- </p> -->
+
+    <p>
+      A sum such as above is called a Riemann sum named after
+<url href="https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/" visual="https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/">Berhard Riemann</url>
+(1826<ndash/>1866) who took limits of these sums as
+<m>\Delta x\to 0</m> to carefully define what a definite
+      integral is without having to resort to differentials.  You should
+      note that the integral symbol <m>\int{}</m> was developed by Leibniz in 1696,
+      some 130 years before the birth of Riemann.  Riemann developed his
+      theory of integration to address the question of integrability, not
+      necessarily for approximating integrals, though people were using
+      finite sums to approximate integrals before Riemann.
+</p>
+<p>
+ We mentioned
+      in HW # 8 that integrals could be used to determine the
+      coefficients when trying to express a function as a sum of sine and
+      cosine curves.  A major theoretical question in Riemann<rsq/>s day was
+      how strange a function could look and still have such a
+      representation.  This led to a more careful approach to integration
+      using finite sums and limits.  However, for applications as we have
+      done throughout the semester, utilizing differentials as we have
+      makes integration an easier tool to work with.  But you should be
+      wary that the theory behind integration is much more nuanced than
+      our introduction in this course.
+    </p>
+
+
+  </section>
+</chapter>
